@@ -1,0 +1,1183 @@
+/* Shared surfaces for analysis, simulation, presentation and modal tools. */
+:root {
+  --drawing-surface:
+    radial-gradient(var(--dots) 0.85px, transparent 1.05px) center/18px 18px,
+    var(--canvas);
+  --selection: #dcf4ee;
+  --selection-ink: #05655c;
+  --hairline: #e8eef3;
+  --panel-shadow: 0 12px 40px #152f481f, 0 2px 6px #152f4808;
+  --ease: cubic-bezier(0.2, 0.75, 0.3, 1);
+  --focus-ring: #169487;
+}
+:is(button, select, input, textarea, a, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:is(button, select, input[type="range"], .canvas, .diagram5) {
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled):active {
+  box-shadow: inset 0 0 0 1px #0c665a30;
+}
+:where(
+  .scroll,
+  .fly,
+  .qaScroll,
+  .beBody,
+  .ssaScroll,
+  .p5Scroll,
+  .stdout,
+  .issues,
+  .outSummary,
+  .listing,
+  .frameList,
+  .callScroll,
+  .rvScroll,
+  .beDiffScroll,
+  .beList,
+  .inspectRow
+) {
+  scrollbar-width: thin;
+  scrollbar-color: #bccbd6 transparent;
+  overscroll-behavior: contain;
+}
+:where(
+  .select,
+  .layoutButton,
+  .passButton,
+  .qa input,
+  .p5 input,
+  .qa select,
+  .p5 select
+) {
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
+}
+:is(.fly, .passMenu section, .tabbar .viewSheet) {
+  box-shadow: var(--panel-shadow);
+  border: 1px solid var(--border);
+}
+:is(.layouts, .library) .fly > b {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.layouts .fly > button {
+  border-radius: 8px;
+}
+.layouts .fly > button.active:after {
+  content: "✓";
+  font: 600 14px "Segoe UI";
+  margin-left: auto;
+}
+.layouts .fly > button.active {
+  color: var(--selection-ink);
+  background: var(--soft);
+}
+:where(
+    .tools,
+    .compare,
+    .watch,
+    .timeline,
+    .ssaBar,
+    .qaTop,
+    .callBar,
+    .actionStrip,
+    .rvBar,
+    .rvControls,
+    .passBar,
+    .liveDock
+  )
+  button {
+  font-variant-numeric: tabular-nums;
+}
+:is(.ssaBar, .rvBar, .rvTop, .callBar, .p5, .qa, .beDialog, .passMenu)
+  button.active,
+:is(
+    .ssaExplain,
+    .ssaCode,
+    .frameList,
+    .listing,
+    .vm,
+    .split,
+    .analysis,
+    .matrix,
+    .rvPanel
+  )
+  .lit:not(.removed),
+tr.lit {
+  background: var(--selection);
+  color: var(--selection-ink);
+}
+.split .changed,
+.split .removed {
+  border-radius: 5px;
+}
+:is(.vm, .split, .ssaCode, .listing) button:focus-visible {
+  outline-offset: -2px;
+}
+.split > section,
+.vm .scroll,
+.scroll table tr,
+.rvLine {
+  scroll-margin-block: 36px;
+}
+:where(
+    .tools,
+    .passBar,
+    .heat .detail,
+    .callBar,
+    .roundBar,
+    .timeline,
+    .actionStrip,
+    .rvFlex,
+    .beWalk,
+    .history5
+  )
+  button:not(:disabled):hover {
+  color: var(--mint);
+}
+.scroll table thead {
+  z-index: 1;
+  box-shadow: 0 1px var(--border);
+}
+.scroll table th {
+  color: #475c72;
+  background: #f6f9fc;
+  font:
+    600 13px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.scroll table td {
+  border-bottom-color: var(--hairline);
+}
+.scroll table td:first-child {
+  font-variant-numeric: tabular-nums;
+}
+.scroll table tbody tr.lit > td:first-child {
+  box-shadow: inset 3px 0 var(--mint);
+}
+/* A single graphic language with light grids, selected nodes and focus rings. */
+:is(.canvas, .diagram5, .beNetwork, .ssaDiagram > div, .flowTrace) {
+  background: var(--drawing-surface);
+}
+.pane .canvas .legend {
+  box-shadow: var(--surface-shadow);
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 8px 10px;
+  gap: 8px;
+}
+.canvas .node:has(.lit),
+.canvas .node:focus-within,
+.canvas .node.currentBlock {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent),
+    var(--surface-shadow);
+}
+.astSheet .nodeHead {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 9px;
+  font-size: 14px;
+}
+.astSheet .nodeHead em {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.astSheet .instruction {
+  justify-content: center;
+  padding-inline: 7px;
+  font-weight: 600;
+}
+.astSheet .node:has(.lit) .nodeHead {
+  color: #fff;
+  background: var(--mint) !important;
+}
+.astSheet .node:has(.lit) .nodeHead :is(i, em) {
+  color: white;
+}
+.astSheet .node:has(.lit) .nodeHead i {
+  background: currentColor;
+}
+.astSheet .instruction.lit {
+  color: var(--selection-ink);
+}
+.canvas .nodeHead,
+.canvas .instruction {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ssaDiagram .picked .pickedRing {
+  fill: none;
+  stroke: #3d74c7;
+  opacity: 0.2;
+  stroke-width: 4;
+}
+.ssaDiagram .picked rect:not(.pickedRing) {
+  stroke: #285eaf;
+  fill: #285eaf;
+}
+.ssaDiagram path[data-focus="true"] {
+  stroke-width: 2.3;
+}
+.ssaDiagram > h4 {
+  border-bottom: 1px solid var(--hairline);
+}
+.ssaDiagram g:focus-visible rect:not(.pickedRing),
+.tile5:focus-visible .card5 {
+  stroke: var(--focus-ring);
+  stroke-width: 3;
+}
+.ssaDiagram g:focus-visible,
+.tile5:focus-visible {
+  outline: none;
+}
+.ssaDiagram,
+.ssaDetail,
+.beCard,
+.qaBox,
+.ruleCard5,
+.scope5 {
+  box-shadow: var(--surface-shadow);
+}
+.ssaKey span {
+  font-weight: 500;
+}
+.ssaPane .phiRow.chosen {
+  box-shadow: inset 3px 0 var(--blue);
+}
+.ssaPane .ssaLine.fromPhi {
+  box-shadow: inset 3px 0 var(--mint);
+}
+.ssaPane .relation div {
+  background: #f6f9fb;
+  border: 1px solid #ecf0f5;
+}
+.p5 .tile5.ready {
+  --tile: #344d64;
+  --edge: #abbdce;
+}
+.p5 .tile5.returned {
+  --tile: #066d61;
+  --edge: #69b9a9;
+  --fill: #e7f7f2;
+}
+.p5 .tile5.executing {
+  --tile: #245aab;
+  --edge: #538ad0;
+  --fill: #e9f2ff;
+}
+.p5 .tile5.pending .card5 {
+  stroke-dasharray: 5 3;
+}
+.p5 .tile5 .ring5 {
+  stroke: var(--tile);
+  stroke-width: 4;
+  opacity: 0.18;
+  fill: none;
+}
+.p5 .tile5 .tileSub {
+  font-size: 12px;
+}
+.diagramZoom {
+  bottom: 12px;
+  right: 12px;
+  border-radius: 9px;
+  box-shadow: var(--surface-shadow);
+}
+.diagramZoom button {
+  padding: 8px;
+}
+.diagram5 .sheet5 {
+  overscroll-behavior: contain;
+}
+.beNetwork line:not(.beEdge) {
+  stroke: #97acbe;
+  opacity: 0.3;
+}
+.beNetwork line.beEdge {
+  stroke: var(--mint);
+  stroke-width: 1.95;
+}
+.beNetwork g[data-neighbor="true"] .beDot {
+  stroke-width: 2.5;
+}
+.beNetwork g[aria-pressed="true"] .beRing {
+  opacity: 0.23;
+  stroke-width: 5;
+}
+.beNetwork g:is(:hover, :focus-visible) .beDot {
+  stroke-width: 3.5;
+}
+.beNetwork g:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+.beNetwork g:focus-visible[data-removed="true"] {
+  opacity: 1;
+}
+.beList .beVertex.chosen {
+  box-shadow: inset 3px 0 var(--mint);
+}
+.beList .beVertex.neighbor:not(.chosen) {
+  background: #f0f8f7;
+}
+.beList .beVertex.neighbor:not(.chosen):hover {
+  background: var(--soft);
+}
+/* Playback. Keep the play and pause buttons the same size at every speed. */
+:is(main, dialog) button[data-playback] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 29px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--mint);
+  color: white;
+  box-shadow: 0 1px 2px #0c6b5e22;
+}
+:is(main, dialog) button[data-playback][aria-pressed="true"] {
+  background: #155954;
+  box-shadow: 0 0 0 3px #d4efea;
+}
+:is(main, dialog) button[data-playback]:hover:enabled {
+  background: #045e56;
+  color: white;
+}
+button[data-playback] svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+:where(
+    .debug,
+    .passBar,
+    .heat,
+    .callBar,
+    .roundBar,
+    .transport5,
+    .rvControls,
+    .beWalk,
+    .history5,
+    .actionStrip
+  )
+  small {
+  font-variant-numeric: tabular-nums;
+}
+:is(main, dialog) input[type="range"].playProgress {
+  --progress: 0%;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  min-height: 22px;
+  background: transparent;
+  padding: 0;
+  border: none;
+  margin: 0 4px;
+  outline-offset: 1px;
+}
+.playProgress::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(
+    to right,
+    var(--mint) var(--progress),
+    #dce5ec var(--progress)
+  );
+}
+.playProgress::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 1px var(--mint),
+    0 1px 4px #1a504c24;
+  margin-top: -5px;
+}
+.playProgress:hover::-webkit-slider-thumb,
+.playProgress:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px var(--mint),
+    0 0 0 5px #00766b1a;
+}
+.playProgress::-moz-range-track {
+  height: 5px;
+  background: #dce5ec;
+  border-radius: 5px;
+}
+.playProgress::-moz-range-progress {
+  height: 5px;
+  background: var(--mint);
+  border-radius: 5px;
+}
+.playProgress::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--mint);
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px var(--mint);
+}
+.playProgress:disabled {
+  opacity: 0.45;
+}
+:is(.journey5, .liveView, .calls5) .actionStrip,
+.rvControls {
+  background: #fbfcfe;
+}
+.p5 .stageBar {
+  background: #fff;
+}
+.journey5 .stageBar button {
+  border-radius: 8px;
+  position: relative;
+  font-weight: 550;
+  min-height: 33px;
+}
+.stageBar button[data-done="true"] i {
+  color: #08796a;
+  background: #def4ee;
+}
+.stageBar button.active {
+  background: #e6f6f1;
+}
+.p5 .eventTitle {
+  background: #f6fafc;
+  border-color: var(--border);
+}
+.eventTitle > div {
+  border-left: 3px solid var(--mint);
+  padding-left: 11px;
+}
+.eventTitle > div b {
+  color: #155d56;
+}
+.p5 .eventList .active {
+  box-shadow: inset 3px 0 var(--mint);
+  border-radius: 0 6px 6px 0;
+  background: var(--soft);
+  color: var(--selection-ink);
+}
+.eventList .p5Scroll button {
+  line-height: 1.4;
+}
+.liveView .labPart {
+  padding: 14px 16px;
+}
+.liveView .labPart h4 {
+  font-size: 14px;
+}
+.liveView .liveStatus:not(.danger) {
+  background: #f4faf8;
+  border-bottom: 1px solid #e0f0ea;
+}
+.liveStatus b,
+.watchRow b {
+  font-variant-numeric: tabular-nums;
+}
+.liveDock > div b {
+  font-weight: 600;
+}
+.p5 :is(input:not([type="range"]), select),
+.rvPanel select,
+.beDialog select,
+.qa select,
+.qa input:not([type="checkbox"]) {
+  border-color: #cfdbe5;
+  border-radius: 7px;
+}
+.p5 :is(input, select):focus-visible,
+.rvPanel select:focus-visible,
+.beDialog select:focus-visible,
+.qa :is(select, input):focus-visible {
+  outline: 2px solid #379e95;
+  outline-offset: 1px;
+}
+.actionStrip button:not(:disabled):hover,
+.rvControls button:not(:disabled):hover {
+  background-color: #e9f2f7;
+  color: var(--ink);
+}
+:is(.calls, .rvPanel, .p5, .ssaPane, .qa, .beDialog) small {
+  font-variant-numeric: tabular-nums;
+}
+.listing section.lit,
+.watch .lit,
+.rvLine.rvCurrent {
+  box-shadow: inset 3px 0 var(--mint);
+}
+.rvVerdict.equal {
+  background: #e8f7f3;
+}
+.rvPanel .rvChanged,
+.rvPanel .rvCurrent {
+  background: var(--selection);
+}
+.timeline code,
+.breakline code,
+.rvNow code {
+  font-variant-numeric: tabular-nums;
+}
+.liveDock code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Dialogs use the same navigation hierarchy as the desk. */
+dialog:is(.qa, .beDialog) {
+  border-color: #d9e2ea;
+  background: #f3f6f9;
+  border-radius: 16px;
+  box-shadow:
+    0 22px 78px #0f273e38,
+    0 4px 14px #16365110;
+}
+dialog:is(.qa, .beDialog)::backdrop {
+  background: #1a304759;
+  backdrop-filter: blur(4px);
+}
+.qaTop > svg,
+.beHeader > svg {
+  padding: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--mint);
+}
+.qaTop > small,
+.beHeader > small {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  color: #516478;
+  font: 12px var(--mono);
+}
+:is(.qaTabs, .beTabs) button.on {
+  position: relative;
+  color: var(--mint);
+  border-bottom-color: transparent;
+}
+:is(.qaTabs, .beTabs) button.on:after {
+  position: absolute;
+  bottom: -3px;
+  left: 5px;
+  right: 5px;
+  content: "";
+  height: 3px;
+  background: var(--mint);
+  border-radius: 4px 4px 0 0;
+}
+.qaRibbon,
+.qaBox,
+.beCard,
+.qaVerify:not(.compact) {
+  border-radius: 11px;
+  border-color: #dce5ec;
+}
+.qaRibbon strong,
+.qaMetric,
+.beCounts b,
+.qaSummary b,
+.beAlgo,
+.vm strong {
+  font-variant-numeric: tabular-nums;
+}
+.qaTrack:not(.different, .limit):hover,
+.qaStep:not(.picked):hover,
+.beDiffGrid:not(.caption):hover {
+  background-color: #f4f9fb;
+}
+.qaFilters button.on,
+.qaCase.picked,
+.qaStep.picked {
+  color: var(--selection-ink);
+  background-color: var(--soft);
+}
+.qaFilters button.on {
+  font-weight: 600;
+}
+.qa :is(.qaPrimary, .qaBorder) {
+  border-radius: 8px;
+  font-weight: 600;
+}
+.qa .qaPrimary,
+.p5 .primary5 {
+  box-shadow: 0 1px 3px #04706525;
+}
+.qa :is(.qaScroll, .qaRows),
+.beDialog .beBody,
+.beDialog .beList {
+  scrollbar-width: thin;
+  scrollbar-color: #c3ceda transparent;
+}
+:is(.qa, .beDialog) button:focus-visible {
+  outline-offset: -2px;
+}
+.bePasses label,
+.beOptions button {
+  transition:
+    background-color 0.14s,
+    box-shadow 0.14s;
+}
+.beInst,
+.beWhy {
+  font-variant-numeric: tabular-nums;
+}
+.beDiffGrid .beInst {
+  line-height: 1.5;
+}
+.p5.remedyCard {
+  box-shadow: var(--panel-shadow);
+  border: 1px solid #d2dee7;
+}
+.issues .error > button:first-child {
+  font-weight: 550;
+}
+.issues > div > button:first-child {
+  text-align: left;
+  white-space: normal;
+  line-height: 1.5;
+}
+.issues > div strong {
+  font: 600 13px var(--mono);
+}
+.empty .issueContext {
+  border-radius: 12px;
+  background: #fff9f8;
+  border: 1px solid #f2d6d6;
+  width: min(90%, 510px);
+}
+.issueContext p {
+  overflow-wrap: anywhere;
+}
+.menuRoot .fly,
+.tabbar .viewSheet,
+.passMenu section {
+  overscroll-behavior: contain;
+}
+.sampleLabel {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+header .select {
+  min-width: 0;
+}
+header > .select svg:last-of-type {
+  margin-left: auto;
+}
+header .select .sampleLabel {
+  margin-right: 9px;
+}
+header .run {
+  position: relative;
+}
+header .run[aria-busy="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  border-radius: 4px;
+  background: #89ebd6;
+  opacity: 0.8;
+}
+.console .consoleHead > span.ok {
+  color: #046e60;
+}
+.console .dockTabs button {
+  white-space: nowrap;
+}
+.outSummary .values > div {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.outSummary .values > div span {
+  min-width: 0;
+}
+.outSummary .values strong {
+  overflow-wrap: anywhere;
+}
+.showcase header .chapters {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.chapters [data-past="true"] > span:first-child {
+  color: var(--mint);
+}
+.showcase .guide strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.showcase .guide .active {
+  min-width: 82px;
+  justify-content: center;
+}
+.showcase .right,
+.showcase .ssaShow > .right {
+  container-type: inline-size;
+}
+.showcase .flowTrace article > button {
+  text-align: left;
+}
+.showcase .ssaShow {
+  scroll-snap-type: y proximity;
+}
+.showcase .ssaShow > .right {
+  scroll-snap-align: start;
+}
+@media (min-width: 721px) {
+  main > .liveDock {
+    border: 1px solid #d9e2e9;
+    margin: 0 var(--space);
+    background: white;
+    border-radius: 11px;
+    box-shadow: var(--surface-shadow);
+  }
+  .liveDock > div + div {
+    border-left: 1px solid var(--hairline);
+  }
+  .showcase .guide span {
+    min-width: 0;
+  }
+  .showcase .guide {
+    gap: 12px;
+  }
+  .showcase .guide strong {
+    font-size: 13px;
+  }
+  .showcase .guide button[disabled] {
+    opacity: 0.36;
+  }
+  .showcase .flowTrace article > button small {
+    line-height: 1.45;
+  }
+  .showcase :is(.rvBar, .ssaBar, .tools) {
+    min-height: 44px;
+  }
+  .showcase .right .flowTrace {
+    line-height: 1.35;
+  }
+  .showcase .right .flowTrace code {
+    line-height: 1.2;
+  }
+  .showcase :is(.rvLine, .instruction, .ssaLine) {
+    font-variant-numeric: tabular-nums;
+  }
+  .showcase .guide span {
+    line-height: 1.5;
+  }
+  .showcase .chapters button:focus-visible {
+    outline-offset: -2px;
+  }
+  .showcase .consoleHead .ok {
+    margin-left: auto;
+  }
+}
+@media (min-width: 1051px) and (max-width: 1366px) {
+  .showcase .chapters button {
+    padding-inline: 8px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  main.showcase header .brand {
+    margin-right: 6px;
+    padding-right: 12px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1050px) {
+  .showcase .chapters button {
+    gap: 3px;
+    padding-inline: 7px;
+  }
+  .showcase .chapters button .label {
+    font-size: 13px;
+  }
+  .showcase .guide span {
+    font-size: 13px;
+  }
+  .showcase .guide strong {
+    display: none;
+  }
+  .showcase .workspace .ssaShow {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+  .showcase .workspace .ssaShow > .right {
+    min-height: 0;
+  }
+  main:not(.showcase) header > .select {
+    max-width: 155px;
+  }
+  main:not(.showcase) header .brand {
+    flex-shrink: 0;
+  }
+}
+@media (min-width: 721px) and (max-width: 850px) {
+  main:not(.showcase) header > .select {
+    max-width: 122px;
+  }
+  main:not(.showcase) header .layoutButton svg {
+    display: block;
+  }
+  main:not(.showcase) header .layoutButton svg:last-child {
+    display: none;
+  }
+  .showcase .guide b {
+    display: none;
+  }
+  .showcase .guide strong {
+    display: block;
+  }
+}
+@media (max-width: 720px) {
+  main:not(.showcase) > header > .select {
+    flex: 1;
+    max-width: 145px;
+    min-width: 44px;
+    gap: 1px;
+  }
+  header .select .sampleLabel {
+    margin-right: 1px;
+  }
+  header .select svg:last-of-type {
+    width: 13px;
+  }
+  .showcase .chapters button {
+    padding: 7px 6px;
+    min-height: 32px;
+  }
+  .showcase .chapters button span:first-child {
+    font-size: 12px;
+  }
+  .showcase .guide {
+    background: #f8fcfb;
+    gap: 6px;
+  }
+  .showcase .guide strong {
+    font-size: 12px;
+  }
+  .showcase .guide b {
+    font-size: 13px;
+  }
+  .showcase .guide .active {
+    min-width: 60px;
+  }
+  .showcase .guide button {
+    font-size: 12px;
+    padding: 6px;
+    gap: 3px;
+  }
+  .showcase .ssaShow {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .showcase .ssaShow > .right {
+    min-width: 0;
+  }
+  .showcase .tools button {
+    font-size: 13px;
+  }
+  .showcase .guide .active {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: white;
+  }
+  .showcase .console .values > div {
+    padding: 4px 7px;
+  }
+  .console .consoleHead > .ok,
+  .console .consoleHead > .bad {
+    font-size: 12px;
+    gap: 3px;
+  }
+  main .workspace > .source,
+  main .pane,
+  main.showcase .workspace > .right {
+    background: white;
+  }
+  main .source .file {
+    border-top: 1px solid #eef2f6;
+  }
+  .source .fileName {
+    margin-inline: 3px;
+    font-size: 12px;
+  }
+  .source .file .fontControls {
+    margin: 0;
+  }
+  .file .fontControls button {
+    font-size: 12px;
+  }
+  main .workspace > .source {
+    border-bottom: 1px solid #cddbe5;
+  }
+  main .workspace > .panels {
+    background: #fff;
+  }
+  .tabbar .viewSheet {
+    max-height: calc(62dvh - 159px);
+  }
+  main .tabbar .viewSheet {
+    padding-block: 6px;
+  }
+  main .tabbar .viewSheet strong {
+    font-weight: 600;
+  }
+  main .consoleHead {
+    padding: 0 5px;
+  }
+  main .console {
+    background: white;
+  }
+  .consoleHead .dockTabs button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .console .outSummary .values {
+    gap: 5px;
+  }
+  .outSummary .values > div {
+    padding: 5px 7px;
+    gap: 6px;
+  }
+  main > footer {
+    border-top: 1px solid var(--border);
+    padding: 0 9px;
+  }
+  .issueContext {
+    padding: 18px;
+  }
+  .issueContext strong {
+    font-size: 14px;
+  }
+  .issueContext p {
+    margin-inline: 0;
+  }
+  .qaTop > svg,
+  .beHeader > svg {
+    width: 27px;
+    height: 27px;
+    padding: 4px;
+  }
+  .qaTop,
+  .beHeader {
+    gap: 8px;
+  }
+  .qaTabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .beDialog .beCounts b {
+    font-size: 14px;
+  }
+  .p5 .eventTitle {
+    gap: 5px;
+  }
+  .p5 .eventTitle b {
+    font-size: 14px;
+  }
+  .p5 .eventTitle span {
+    font-size: 12px;
+  }
+  .p5 .diagramZoom {
+    bottom: 6px;
+    right: 6px;
+  }
+  .diagramZoom button {
+    padding: 5px;
+  }
+  .p5 .transport5 {
+    gap: 3px;
+  }
+  main .source .file .fontControls button {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 600px) {
+  dialog:is(.qa, .beDialog) {
+    width: 100%;
+    height: 100dvh;
+    border: none;
+    border-radius: 0;
+  }
+  .qaTabs button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  .qaTop small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  main:not(.showcase) > header button {
+    padding-inline: 4px;
+  }
+  header .run svg {
+    width: 13px;
+  }
+  header .run {
+    gap: 3px;
+  }
+  .tabbar .viewTabs > .moreViews {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .qaTabs button {
+    padding-inline: 3px;
+  }
+  .qaTabs {
+    gap: 3px;
+  }
+  .showcase .guide strong {
+    display: none;
+  }
+  .showcase .chapters button {
+    padding-inline: 4px;
+  }
+  .showcase .guide button {
+    padding-inline: 5px;
+  }
+  main .source .file {
+    gap: 0;
+  }
+}
+@container (max-width:520px) {
+  .diagramStage .graphBar button {
+    padding-inline: 5px;
+  }
+  .diagramStage .graphBar .switch button {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .ssaGraphs {
+    gap: 7px;
+    margin-inline: 7px;
+  }
+  .ssaKey {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .ssaDiagram h4 {
+    padding-inline: 8px;
+  }
+  .ssaDiagram h4 small {
+    display: none;
+  }
+  .diagramZoom {
+    right: 5px;
+    bottom: 5px;
+  }
+  .vm .scroll button,
+  .split button {
+    font-size: 13px;
+  }
+  .p5 .actionStrip {
+    scrollbar-width: thin;
+  }
+  .callBar button[data-playback],
+  .tools.debug button[data-playback],
+  .transport5 button[data-playback] {
+    min-width: 28px;
+    padding-inline: 6px;
+  }
+}
+@container (max-width:384px) {
+  .ssaGraphs {
+    grid-template-columns: 100%;
+  }
+  .pane .tools.graphBar {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+  .pane .tools.graphBar button {
+    font-size: 12px;
+  }
+  .pane .tools.graphBar .switch button {
+    padding-inline: 5px;
+  }
+  .pane .tools.graphBar button svg {
+    display: none;
+  }
+  .pane .tools.debug {
+    padding-inline: 4px;
+  }
+  .pane .tools.debug button {
+    padding-inline: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .rvPanel,
+    .p5Scroll > .ruleCard5,
+    .ssaPane,
+    .diagram5,
+    .qaScroll,
+    .beBody,
+    .pane > .vm,
+    .showcase .right > .tools,
+    .showcase .right > .canvas
+  ) {
+    animation: softIn 0.14s var(--ease);
+  }
+  .tile5 rect,
+  .ssaDiagram g rect,
+  .beNetwork .beDot,
+  .beNetwork line,
+  .beNetwork g,
+  .rvRegGrid > div {
+    transition:
+      fill 0.14s,
+      stroke 0.14s,
+      opacity 0.14s,
+      background-color 0.14s;
+  }
+  .run[aria-busy="true"]:after {
+    animation: showBusy 0.8s ease-in-out infinite alternate 0.2s backwards;
+  }
+  @keyframes showBusy {
+    from {
+      opacity: 0;
+      transform: scaleX(0.3);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(0.94);
+    }
+  }
+  .p5Scroll .active,
+  .ssaBlock,
+  .beVertex,
+  .rvRegGrid .rvChanged,
+  .currentSource,
+  .listing .lit {
+    transition: background-color 0.13s;
+  }
+}
+@media (forced-colors: active) {
+  :is(main, dialog) input[type="range"].playProgress {
+    appearance: auto;
+  }
+  :is(button.selected, button[aria-pressed="true"], button.on, button.active) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

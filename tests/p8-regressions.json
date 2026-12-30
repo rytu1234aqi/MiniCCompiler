@@ -1,0 +1,91 @@
+[
+  {
+    "name": "调用边界 · 128 层",
+    "src": "int f0(){return f1();}\nint f1(){return f2();}\nint f2(){return f3();}\nint f3(){return f4();}\nint f4(){return f5();}\nint f5(){return f6();}\nint f6(){return f7();}\nint f7(){return f8();}\nint f8(){return f9();}\nint f9(){return f10();}\nint f10(){return f11();}\nint f11(){return f12();}\nint f12(){return f13();}\nint f13(){return f14();}\nint f14(){return f15();}\nint f15(){return f16();}\nint f16(){return f17();}\nint f17(){return f18();}\nint f18(){return f19();}\nint f19(){return f20();}\nint f20(){return f21();}\nint f21(){return f22();}\nint f22(){return f23();}\nint f23(){return f24();}\nint f24(){return f25();}\nint f25(){return f26();}\nint f26(){return f27();}\nint f27(){return f28();}\nint f28(){return f29();}\nint f29(){return f30();}\nint f30(){return f31();}\nint f31(){return f32();}\nint f32(){return f33();}\nint f33(){return f34();}\nint f34(){return f35();}\nint f35(){return f36();}\nint f36(){return f37();}\nint f37(){return f38();}\nint f38(){return f39();}\nint f39(){return f40();}\nint f40(){return f41();}\nint f41(){return f42();}\nint f42(){return f43();}\nint f43(){return f44();}\nint f44(){return f45();}\nint f45(){return f46();}\nint f46(){return f47();}\nint f47(){return f48();}\nint f48(){return f49();}\nint f49(){return f50();}\nint f50(){return f51();}\nint f51(){return f52();}\nint f52(){return f53();}\nint f53(){return f54();}\nint f54(){return f55();}\nint f55(){return f56();}\nint f56(){return f57();}\nint f57(){return f58();}\nint f58(){return f59();}\nint f59(){return f60();}\nint f60(){return f61();}\nint f61(){return f62();}\nint f62(){return f63();}\nint f63(){return f64();}\nint f64(){return f65();}\nint f65(){return f66();}\nint f66(){return f67();}\nint f67(){return f68();}\nint f68(){return f69();}\nint f69(){return f70();}\nint f70(){return f71();}\nint f71(){return f72();}\nint f72(){return f73();}\nint f73(){return f74();}\nint f74(){return f75();}\nint f75(){return f76();}\nint f76(){return f77();}\nint f77(){return f78();}\nint f78(){return f79();}\nint f79(){return f80();}\nint f80(){return f81();}\nint f81(){return f82();}\nint f82(){return f83();}\nint f83(){return f84();}\nint f84(){return f85();}\nint f85(){return f86();}\nint f86(){return f87();}\nint f87(){return f88();}\nint f88(){return f89();}\nint f89(){return f90();}\nint f90(){return f91();}\nint f91(){return f92();}\nint f92(){return f93();}\nint f93(){return f94();}\nint f94(){return f95();}\nint f95(){return f96();}\nint f96(){return f97();}\nint f97(){return f98();}\nint f98(){return f99();}\nint f99(){return f100();}\nint f100(){return f101();}\nint f101(){return f102();}\nint f102(){return f103();}\nint f103(){return f104();}\nint f104(){return f105();}\nint f105(){return f106();}\nint f106(){return f107();}\nint f107(){return f108();}\nint f108(){return f109();}\nint f109(){return f110();}\nint f110(){return f111();}\nint f111(){return f112();}\nint f112(){return f113();}\nint f113(){return f114();}\nint f114(){return f115();}\nint f115(){return f116();}\nint f116(){return f117();}\nint f117(){return f118();}\nint f118(){return f119();}\nint f119(){return f120();}\nint f120(){return f121();}\nint f121(){return f122();}\nint f122(){return f123();}\nint f123(){return f124();}\nint f124(){return f125();}\nint f125(){return f126();}\nint f126(){return f127();}\nint f127(){return 7;}\nprint(1);\nprint(f0());",
+    "group": "自定义",
+    "expected": {
+      "out": "1 7"
+    },
+    "mask": 65535,
+    "budget": 1
+  },
+  {
+    "name": "调用超限 · 129 层",
+    "src": "int f0(){return f1();}\nint f1(){return f2();}\nint f2(){return f3();}\nint f3(){return f4();}\nint f4(){return f5();}\nint f5(){return f6();}\nint f6(){return f7();}\nint f7(){return f8();}\nint f8(){return f9();}\nint f9(){return f10();}\nint f10(){return f11();}\nint f11(){return f12();}\nint f12(){return f13();}\nint f13(){return f14();}\nint f14(){return f15();}\nint f15(){return f16();}\nint f16(){return f17();}\nint f17(){return f18();}\nint f18(){return f19();}\nint f19(){return f20();}\nint f20(){return f21();}\nint f21(){return f22();}\nint f22(){return f23();}\nint f23(){return f24();}\nint f24(){return f25();}\nint f25(){return f26();}\nint f26(){return f27();}\nint f27(){return f28();}\nint f28(){return f29();}\nint f29(){return f30();}\nint f30(){return f31();}\nint f31(){return f32();}\nint f32(){return f33();}\nint f33(){return f34();}\nint f34(){return f35();}\nint f35(){return f36();}\nint f36(){return f37();}\nint f37(){return f38();}\nint f38(){return f39();}\nint f39(){return f40();}\nint f40(){return f41();}\nint f41(){return f42();}\nint f42(){return f43();}\nint f43(){return f44();}\nint f44(){return f45();}\nint f45(){return f46();}\nint f46(){return f47();}\nint f47(){return f48();}\nint f48(){return f49();}\nint f49(){return f50();}\nint f50(){return f51();}\nint f51(){return f52();}\nint f52(){return f53();}\nint f53(){return f54();}\nint f54(){return f55();}\nint f55(){return f56();}\nint f56(){return f57();}\nint f57(){return f58();}\nint f58(){return f59();}\nint f59(){return f60();}\nint f60(){return f61();}\nint f61(){return f62();}\nint f62(){return f63();}\nint f63(){return f64();}\nint f64(){return f65();}\nint f65(){return f66();}\nint f66(){return f67();}\nint f67(){return f68();}\nint f68(){return f69();}\nint f69(){return f70();}\nint f70(){return f71();}\nint f71(){return f72();}\nint f72(){return f73();}\nint f73(){return f74();}\nint f74(){return f75();}\nint f75(){return f76();}\nint f76(){return f77();}\nint f77(){return f78();}\nint f78(){return f79();}\nint f79(){return f80();}\nint f80(){return f81();}\nint f81(){return f82();}\nint f82(){return f83();}\nint f83(){return f84();}\nint f84(){return f85();}\nint f85(){return f86();}\nint f86(){return f87();}\nint f87(){return f88();}\nint f88(){return f89();}\nint f89(){return f90();}\nint f90(){return f91();}\nint f91(){return f92();}\nint f92(){return f93();}\nint f93(){return f94();}\nint f94(){return f95();}\nint f95(){return f96();}\nint f96(){return f97();}\nint f97(){return f98();}\nint f98(){return f99();}\nint f99(){return f100();}\nint f100(){return f101();}\nint f101(){return f102();}\nint f102(){return f103();}\nint f103(){return f104();}\nint f104(){return f105();}\nint f105(){return f106();}\nint f106(){return f107();}\nint f107(){return f108();}\nint f108(){return f109();}\nint f109(){return f110();}\nint f110(){return f111();}\nint f111(){return f112();}\nint f112(){return f113();}\nint f113(){return f114();}\nint f114(){return f115();}\nint f115(){return f116();}\nint f116(){return f117();}\nint f117(){return f118();}\nint f118(){return f119();}\nint f119(){return f120();}\nint f120(){return f121();}\nint f121(){return f122();}\nint f122(){return f123();}\nint f123(){return f124();}\nint f124(){return f125();}\nint f125(){return f126();}\nint f126(){return f127();}\nint f127(){return f128();}\nint f128(){return 7;}\nprint(1);\nprint(f0());",
+    "group": "自定义",
+    "expected": {
+      "out": "1",
+      "error": "R506"
+    },
+    "mask": 65535,
+    "budget": 2
+  },
+  {
+    "name": "递归路径上的叶函数",
+    "src": "int leaf(){return 4;}\nint f(int n){if(n==0)return leaf();return f(n-1);}\nprint(f(127));",
+    "group": "自定义",
+    "expected": {
+      "out": "",
+      "error": "R506"
+    },
+    "mask": 65535,
+    "budget": 3
+  },
+  {
+    "name": "短路与除零",
+    "src": "bool a = true || 1/0>0;\nprint(a);",
+    "group": "自定义",
+    "expected": {
+      "out": "true"
+    },
+    "mask": 65535,
+    "budget": 4
+  },
+  {
+    "name": "数组别名",
+    "src": "int change(int x[],int y[]){x[0]+=y[1];y[0]+=x[0];return x[0];}\nint a[]={3,4};\nprint(change(a,a));",
+    "group": "自定义",
+    "expected": {
+      "out": "14",
+      "vars": {
+        "a": [
+          14,
+          4
+        ]
+      }
+    },
+    "mask": 65535,
+    "budget": 5
+  },
+  {
+    "name": "整数回绕",
+    "src": "int v=2147483647+1;\nprint(v);print(v/(-1));",
+    "group": "自定义",
+    "expected": {
+      "out": "-2147483648 -2147483648"
+    },
+    "mask": 65535,
+    "budget": 6
+  },
+  {
+    "name": "出错前的输出",
+    "src": "print(7);\nprint(1/0);",
+    "group": "自定义",
+    "expected": {
+      "out": "7",
+      "error": "R501"
+    },
+    "mask": 65535,
+    "budget": 7
+  },
+  {
+    "name": "栈帧内数组引用",
+    "src": "int inc(int v){return v+1;}\nint read(int a[]){return inc(a[0]);}\nint f(){int a[]={9};return read(a);}\nprint(f());",
+    "group": "自定义",
+    "expected": {
+      "out": "10"
+    },
+    "mask": 65535,
+    "budget": 8
+  }
+]

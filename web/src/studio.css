@@ -1,0 +1,1249 @@
+:root {
+  --ink: #15293d;
+  --text: #42546a;
+  --muted: #627287;
+  --border: #dee5ec;
+  --canvas: #f8fbfd;
+  --dots: #dbe4ec;
+  --panel: #f6f8fb;
+  --blue: #3269bd;
+  --mint: #05776c;
+  --soft: #e2f5f0;
+  --green: #07816e;
+  --coral: #bf5a28;
+  --purple: #7955ba;
+  --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+  --surface-shadow: 0 2px 4px #1c374506, 0 1px 2px #1c374506;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+main {
+  background: #f0f4f7;
+}
+main > header {
+  flex-shrink: 0;
+}
+button:focus-visible,
+.select:focus-within {
+  outline: 2px solid #0f9787;
+  outline-offset: -2px;
+}
+main > header .brand {
+  letter-spacing: -0.7px;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 21px;
+  line-height: 1.15;
+}
+.brand .studioMark {
+  width: 35px;
+  height: 35px;
+  margin-right: 6px;
+}
+.brand span {
+  font-weight: 550;
+}
+header .present,
+header .qaLaunch {
+  color: var(--text);
+  background: transparent;
+  border: 0;
+}
+header .run {
+  background: #04786b;
+  color: #fff;
+  box-shadow:
+    0 1px 2px #005e5526,
+    0 3px 6px #006a5614,
+    inset 0 1px #ffffff2b;
+}
+header .run:not(:disabled):hover {
+  background: #00695e;
+  box-shadow: 0 3px 7px #00655526;
+}
+header .run[aria-busy="true"] svg {
+  opacity: 0.7;
+}
+header .run kbd {
+  font: 12px var(--mono);
+  color: #ffffffed;
+  padding: 3px 5px;
+  background: #ffffff20;
+  border-radius: 4px;
+}
+header .toggle i {
+  position: relative;
+}
+header .toggle i:after {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  transition: transform 0.15s ease;
+}
+header .toggle[aria-checked="true"] i:after {
+  transform: translateX(13px);
+}
+header .select,
+header .layoutButton,
+header .passButton,
+.fontControls {
+  background: #fff;
+  border-color: #d7e0e8;
+  box-shadow: 0 1px 2px #17394b08;
+}
+header :is(.select, .layoutButton, .passButton):hover,
+header button[aria-expanded="true"] {
+  background: var(--panel);
+  color: var(--ink);
+}
+header .select svg:first-child {
+  color: var(--mint);
+}
+header .layoutButton svg:last-child,
+header .select svg:last-child {
+  width: 14px;
+}
+.file,
+.tabbar {
+  background: white;
+}
+.file > svg {
+  color: var(--mint);
+  width: 18px;
+  height: 18px;
+}
+.fileName {
+  font: 600 14px var(--mono);
+  color: var(--ink);
+  margin-left: 4px;
+}
+.file button {
+  color: #59697c;
+}
+.fontControls {
+  margin-inline: 5px;
+}
+.file .fontControls button {
+  font: 13px var(--mono);
+  color: var(--ink);
+}
+.diagramStage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+}
+.diagramStage[aria-busy="true"] {
+  opacity: 0.68;
+}
+.diagramStage[aria-busy="true"]:after {
+  content: "更新中…";
+  position: absolute;
+  z-index: 2;
+  bottom: 14px;
+  left: 14px;
+  color: var(--mint);
+  font-size: 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: white;
+}
+.issueContext {
+  text-align: center;
+  padding: 24px;
+  max-width: 540px;
+}
+.issueContext strong {
+  color: #ac2f3d;
+  font-size: 16px;
+}
+.issueContext p {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.tabbar {
+  position: relative;
+  z-index: 6;
+}
+.tabbar .viewTabs {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 3px;
+}
+.tabbar .viewTabs nav {
+  flex: initial;
+  min-width: 0;
+  position: relative;
+  padding: 0;
+  gap: 2px;
+}
+.tabbar .viewTabs button {
+  font-size: 14px;
+  border: none;
+  height: 34px;
+  border-radius: 7px;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--text);
+  font-weight: 500;
+}
+.viewTabs nav button svg {
+  color: #697e90;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.85;
+}
+.viewTabs .moreViews svg {
+  width: 14px;
+}
+.tabbar .viewTabs button.selected,
+.tabbar .viewTabs button.active,
+.tabbar .viewTabs button[aria-expanded="true"] {
+  background: #def3ee;
+  color: #006f64;
+  font-weight: 650;
+}
+.viewTabs button.selected svg {
+  color: inherit;
+  stroke-width: 2;
+}
+.tabbar .viewTabs button:not(.selected):hover {
+  background: #f1f5f8;
+  color: var(--ink);
+}
+.tabbar > button {
+  color: #596d82;
+}
+.tabbar .viewSheet {
+  position: absolute;
+  top: calc(100% - 3px);
+  right: 10px;
+  display: flex;
+  align-items: flex-start;
+  z-index: 21;
+  padding: 15px 7px;
+  width: min(436px, 98%);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: 0 8px 35px #15344520;
+}
+.viewSheet > div {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+}
+.viewSheet > div + div {
+  border-left: 1px solid #edf0f4;
+}
+.viewSheet strong {
+  display: block;
+  padding: 5px 8px 9px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+.tabbar .viewSheet button {
+  width: 100%;
+  font-size: 13px;
+  padding-inline: 8px;
+  justify-content: space-between;
+  font-weight: 500;
+}
+.tabbar .viewSheet button svg {
+  width: 14px;
+}
+.panels .pane .tools,
+.tools {
+  gap: 9px;
+}
+.tools.graphBar {
+  height: 52px;
+  padding: 0 17px;
+}
+.tools.graphBar > svg {
+  width: 17px;
+  height: 17px;
+  color: var(--mint);
+  stroke-width: 2;
+}
+.tools.graphBar b {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+.tools.graphBar small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.tools.graphBar button {
+  gap: 6px;
+}
+.tools.graphBar .switch {
+  border-color: #e5ebef;
+  background: #f0f4f8;
+  padding: 3px;
+  border-radius: 8px;
+}
+.tools.graphBar .switch button {
+  font-size: 13px;
+  padding: 4px 11px;
+}
+.tools.graphBar .switch .chosen {
+  box-shadow:
+    0 1px 4px #1e3b521a,
+    0 0 0 1px #223f530d;
+}
+.tools.graphBar .switch button.chosen:hover {
+  background: white;
+  color: var(--mint);
+}
+.canvas {
+  background:
+    radial-gradient(#d8e1ea 0.85px, transparent 1.1px) 0 0/19px 19px,
+    #f8fafc;
+}
+.canvas .node {
+  box-shadow:
+    0 4px 10px #19364a0a,
+    0 1px 3px #19364a09;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, white);
+  border-radius: 10px;
+}
+.canvas .node:not(.currentBlock):hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 4px 14px #17334414,
+    0 0 0 2px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.cfgSheet .nodeHead {
+  height: 36px;
+  padding-inline: 14px;
+  gap: 8px;
+  background: color-mix(in srgb, var(--accent) 9%, white);
+  font: 650 15px var(--mono);
+}
+.cfgSheet .nodeHead:hover {
+  background: color-mix(in srgb, var(--accent) 16%, white);
+  color: var(--accent);
+}
+.cfgSheet .nodeHead svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+.cfgSheet .nodeHead em {
+  font:
+    600 12px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0.3px;
+}
+.cfgSheet .instruction {
+  height: 24px;
+  padding: 0 15px;
+  font: 15px var(--mono);
+  text-align: left;
+}
+.cfgSheet .nodeHead + .instruction {
+  margin-top: 9px;
+}
+.cfgSheet .instruction .num {
+  color: #b1521b;
+}
+.cfgSheet .instruction .tmp {
+  color: #275eb6;
+}
+.cfgSheet .instruction .keyword {
+  color: #7741b7;
+  font-weight: 600;
+}
+.cfgSheet .instruction .dest {
+  color: #007d70;
+}
+.cfgSheet .instruction.executing span,
+.cfgSheet .instruction.lit span {
+  color: inherit;
+}
+.cfgSheet .instruction.lit {
+  box-shadow: inset 3px 0 var(--mint);
+  font-weight: 600;
+}
+.drawing g[data-count] text {
+  font:
+    600 13px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.drawing .travelling path {
+  stroke-dasharray: 8 5;
+  animation: travel 0.5s linear infinite;
+}
+.canvas .zoom {
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 13px;
+  box-shadow: 0 2px 5px #2239580a;
+}
+.canvas .zoom span {
+  min-width: 45px;
+  text-align: center;
+}
+.zoom button:last-child {
+  border-left: 1px solid var(--border);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+:is(.console, .consoleHead) {
+  flex-shrink: 0;
+}
+.console .consoleHead {
+  border-bottom: 1px solid #e7ecf2;
+}
+.consoleHead > svg {
+  color: var(--mint);
+  width: 18px;
+  height: 18px;
+}
+.consoleHead .dockTabs button {
+  font-size: 13px;
+  color: #536578;
+  border: 0;
+  border-radius: 0;
+  font-weight: 500;
+}
+.consoleHead .dockTabs button.selected {
+  position: relative;
+  font-weight: 650;
+  background: transparent;
+  color: var(--mint);
+}
+.consoleHead .dockTabs button.selected:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  height: 2.5px;
+  border-radius: 3px;
+  background: var(--mint);
+}
+.consoleHead .dockTabs button small.noteCount {
+  margin-left: 2px;
+}
+.console .consoleHead > span {
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  font-weight: 550;
+}
+.consoleHead .ok {
+  color: var(--mint);
+}
+.consoleHead > span svg {
+  width: 16px;
+  height: 16px;
+}
+.consoleHead > small {
+  font: 13px var(--mono);
+  color: #526579;
+}
+.consoleHead > small + small {
+  padding-left: 15px;
+  margin-left: 8px;
+  border-left: 1px solid var(--border);
+}
+.outSummary .values > div {
+  background: #f7f9fb;
+  border-color: #e4eaf0;
+  gap: 8px;
+  padding: 10px 15px;
+  font: 15px var(--mono);
+  border-radius: 8px;
+  min-width: 0;
+}
+.outSummary .values em {
+  font: 13px var(--mono);
+  color: #66788b;
+}
+.outSummary .values strong {
+  padding: 0;
+  font: 650 17px var(--mono);
+  color: var(--mint);
+}
+.outSummary .values strong:before {
+  content: "=";
+  margin-right: 10px;
+  color: #889aac;
+  font-size: 14px;
+  font-weight: 400;
+}
+.outSummary .sampleOut {
+  font-size: 15px;
+  padding: 9px 14px;
+}
+footer {
+  border: none;
+  background: transparent;
+  color: #5c6e81;
+  font:
+    12px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.consoleHead .dockTabs button small.noteCount.infoNotes {
+  color: #365e86;
+  background: #ebf3fb;
+}
+footer .saveStatus[data-attention="true"] {
+  display: inline;
+  color: #965113;
+}
+footer .saveStatus {
+  color: #5c6e81;
+  border-left: 1px solid #c7d1db;
+  padding-left: 12px;
+}
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0f9581;
+  margin-right: -5px;
+}
+.statusDot.badDot {
+  background: #bd3943;
+}
+.statusDot.pendingDot {
+  background: #ce8127;
+}
+
+@media (min-width: 721px) {
+  main {
+    --space: clamp(9px, 1vw, 16px);
+  }
+  main > header {
+    height: 66px;
+    gap: 6px;
+    padding: 0 20px;
+    box-shadow: 0 2px 3px #223b5003;
+  }
+  main > header .brand {
+    padding-right: 21px;
+    border-right: 1px solid #e3e9f0;
+    margin-right: 13px;
+  }
+  header > button,
+  header > .select,
+  header .layoutButton,
+  header .passButton {
+    font-size: 14px;
+    min-height: 36px;
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  header .run {
+    font-weight: 650;
+    font-size: 15px;
+    gap: 8px;
+    padding: 8px 14px;
+    min-height: 38px;
+  }
+  header .toggle {
+    gap: 8px;
+    margin-left: 4px;
+    margin-right: 0;
+  }
+  header .passButton {
+    font-size: 14px;
+    font-weight: 600;
+    padding-inline: 11px;
+    margin-right: 9px;
+  }
+  header .present {
+    position: relative;
+    margin-right: 8px;
+  }
+  header .present:after {
+    content: "";
+    position: absolute;
+    height: 20px;
+    right: -8px;
+    border-left: 1px solid var(--border);
+  }
+  .workspace {
+    margin: var(--space);
+    grid-template-columns: var(--split) 12px minmax(0, 1fr);
+  }
+  .showcase .workspace {
+    grid-template-columns: var(--split) 12px minmax(0, 1fr);
+  }
+  .workspace > .source,
+  .workspace .pane,
+  .showcase .workspace > .right,
+  .showcase .ssaShow,
+  .console {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #d9e2e9;
+    overflow: hidden;
+    box-shadow: var(--surface-shadow);
+  }
+  .source .file,
+  .grid1 .tabbar {
+    height: 51px;
+  }
+  .workspace > .source {
+    container-type: inline-size;
+  }
+  @container (max-width:435px) {
+    .source .file {
+      gap: 2px;
+      padding-inline: 9px;
+    }
+    .source .fileName {
+      font-size: 13px;
+    }
+    .source .file button {
+      padding-inline: 4px;
+    }
+    .source .file .fontControls {
+      margin-inline: 2px;
+    }
+  }
+  .file {
+    gap: 4px;
+    padding-inline: 16px 11px;
+  }
+  .file button {
+    padding: 6px;
+  }
+  .panels:not(.grid1, .focused) {
+    grid-template-columns: var(--col) 10px minmax(0, 1fr);
+  }
+  :is(.grid3, .grid4):not(.focused) {
+    grid-template-rows: var(--row) 10px minmax(0, 1fr);
+  }
+  .workspace .grip,
+  .workspace .grip:is(:active, :hover, :focus-visible) {
+    background: transparent;
+    box-shadow: none;
+  }
+  .workspace .grip:after {
+    inset: 0;
+  }
+  .grip:before {
+    position: absolute;
+    content: "";
+    width: 3px;
+    height: 36px;
+    background: #c7d1da;
+    border-radius: 4px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .grip.row:before {
+    height: 3px;
+    width: 36px;
+  }
+  .grip:is(:active, :hover, :focus-visible):before {
+    background: var(--mint);
+  }
+  .grid1 .tabbar {
+    padding: 0 12px;
+    gap: 3px;
+  }
+  .grid1 .tabbar > button {
+    padding: 6px;
+  }
+  .console {
+    margin: 0 var(--space);
+  }
+  .console:not(.expanded) {
+    height: 118px;
+  }
+  .consoleHead {
+    height: 44px;
+    padding-inline: 17px 12px;
+  }
+  .outSummary {
+    padding: 13px 18px 14px;
+    gap: 11px;
+  }
+  .outSummary .values {
+    gap: 11px;
+  }
+  footer {
+    height: 32px;
+    gap: 10px;
+    padding-inline: calc(var(--space) + 4px);
+  }
+  .chapters button {
+    font-size: 14px;
+    padding: 9px 11px;
+  }
+  .chapters [aria-current="step"] {
+    font-weight: 650;
+  }
+  .chapters button span:first-child {
+    font-size: 14px;
+  }
+  .guide {
+    padding: 4px 19px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .guide b {
+    font-size: 16px;
+  }
+  .guide strong {
+    font-size: 14px;
+    border-radius: 6px;
+    background: var(--soft);
+    padding: 6px 10px;
+  }
+  .guide span {
+    font-size: 14px;
+  }
+  .guide button {
+    font-size: 14px;
+    padding: 8px 13px;
+  }
+  .guide .active {
+    background: var(--mint);
+    color: white;
+    border: 0;
+  }
+  .guide .active:hover:not(:disabled) {
+    background: #046359;
+    color: white;
+  }
+  .showcase .console {
+    margin-bottom: var(--space);
+    height: 104px;
+  }
+  .showcase .consoleHead {
+    height: 38px;
+    font-size: 15px;
+  }
+  .showcase .outSummary {
+    padding-block: 10px;
+  }
+  .showcase .values > div {
+    font-size: 17px;
+  }
+  .showcase .values strong {
+    font-size: 18px;
+  }
+  .showcase .flowTrace {
+    padding: 15px 21px;
+  }
+  .showcase .flowTrace article {
+    border-radius: 9px;
+    box-shadow: var(--surface-shadow);
+  }
+  .showcase .flowTrace h3 {
+    padding: 7px 14px;
+  }
+  .showcase .flowTrace h3 span {
+    font-size: 15px;
+  }
+  .showcase .flowTrace h3 small {
+    font-size: 13px;
+  }
+  .showcase .flowTrace > svg {
+    height: 15px;
+    margin: 3px 0 3px 20px;
+  }
+  .showcase .flowTrace article code {
+    font-size: 17px;
+  }
+}
+@container (max-width:858px) {
+  .tabbar .viewTabs button {
+    padding-inline: 8px;
+    font-size: 13.5px;
+  }
+}
+@container (max-width:770px) {
+  .viewTabs nav button svg {
+    display: none;
+  }
+  .tabbar .viewTabs button {
+    padding-inline: 10px;
+  }
+}
+@container (max-width:652px) {
+  .tabbar .viewTabs button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .tabbar .viewTabs nav {
+    gap: 0;
+  }
+}
+@container (max-width:510px) {
+  .pane .tools.graphBar {
+    padding-inline: 9px;
+  }
+  .tools.graphBar > svg,
+  .tools.graphBar button svg {
+    display: none;
+  }
+  .tabbar .viewSheet {
+    right: 2px;
+  }
+  .viewSheet > div {
+    padding-inline: 3px;
+  }
+  .tabbar .viewSheet button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1190px) {
+  main > header,
+  main.showcase > header {
+    padding-inline: 10px;
+    gap: 3px;
+  }
+  main > header .brand {
+    font-size: 19px;
+    padding-right: 10px;
+    margin-right: 6px;
+  }
+  main > header button,
+  main > header .select {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  main > header .qaLaunch span,
+  main > header kbd {
+    display: none;
+  }
+  main > header .select svg:last-of-type {
+    margin-left: 2px;
+  }
+  main > header .run {
+    padding: 7px 12px;
+  }
+  .file {
+    gap: 1px;
+    padding-inline: 9px;
+  }
+  .file button {
+    padding: 4px;
+  }
+  .file .fontControls {
+    margin: 0;
+  }
+  .file .fileName {
+    font-size: 13px;
+  }
+}
+@media (max-height: 800px) and (min-width: 721px) {
+  main {
+    --space: 10px;
+  }
+  main > header {
+    height: 57px;
+  }
+  .console:not(.expanded),
+  .showcase .console {
+    height: 97px;
+  }
+  .console .outSummary {
+    padding-block: 8px;
+  }
+  .console .consoleHead {
+    height: 38px;
+  }
+  .outSummary .values > div {
+    padding-block: 8px;
+  }
+  .source .file,
+  .grid1 .tabbar,
+  .tools.graphBar {
+    height: 44px;
+  }
+  footer {
+    height: 27px;
+  }
+  .guide {
+    min-height: 45px;
+  }
+}
+@media (max-width: 720px) {
+  .tabbar .viewTabs button {
+    height: 30px;
+  }
+  .tabbar {
+    padding-left: 4px;
+  }
+  .outSummary .values > div {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+  .outSummary .values strong {
+    font-size: 14px;
+  }
+  .outSummary .values strong:before {
+    margin-right: 5px;
+  }
+  .diagramStage .graphBar {
+    height: 37px;
+  }
+  .console .consoleHead > span {
+    font-size: 12px;
+  }
+  .consoleHead .dockTabs button {
+    font-size: 12px;
+  }
+  .consoleHead .dockTabs button.selected:after {
+    left: 5px;
+    right: 5px;
+  }
+  footer {
+    font-size: 11px;
+  }
+  .fileName {
+    font-size: 13px;
+  }
+  .viewSheet strong {
+    font-size: 11px;
+  }
+  .tabbar .viewSheet {
+    max-height: calc(61dvh - 128px);
+    overflow: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qa[open],
+  .viewSheet,
+  .fly,
+  .passMenu section,
+  .beDialog[open] {
+    animation: softIn 0.14s ease-out;
+  }
+  .pane .scroll,
+  .flowTrace,
+  .ssaShow,
+  .pane > .diagramStage,
+  .outSummary {
+    animation: fadeIn 0.16s ease-out;
+  }
+  .canvas .node {
+    transition:
+      border-color 0.13s,
+      box-shadow 0.13s;
+  }
+  header > button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  @keyframes softIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *:before,
+  main *:after,
+  dialog *,
+  dialog *:before,
+  dialog *:after,
+  dialog {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+.canvas .drawing > svg {
+  display: block;
+}
+.loopSheet .zoom {
+  left: 14px;
+  bottom: 12px;
+  right: auto;
+}
+.tabbar .viewSheet {
+  max-height: calc(100dvh - 232px);
+  overflow: auto;
+}
+.viewSheet .narrowOnly {
+  display: none;
+}
+@container (max-width:540px) {
+  .viewTabs nav button:nth-child(1),
+  .viewTabs nav button:nth-child(3),
+  .viewTabs nav button:nth-child(6) {
+    display: none;
+  }
+  .viewSheet .narrowOnly {
+    display: block;
+  }
+  .tabbar .viewSheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 6px 4px;
+    gap: 4px;
+  }
+  .tabbar .viewSheet > div:nth-child(3) {
+    border: 0;
+  }
+  .tabbar .viewSheet button {
+    height: 29px;
+  }
+  .tabbar .viewSheet strong {
+    padding: 5px 8px;
+  }
+  .tabbar .viewTabs .moreViews {
+    gap: 2px;
+  }
+}
+@media (max-width: 720px) {
+  .tabbar .viewSheet {
+    max-height: calc(61dvh - 128px);
+  }
+  .consoleHead .dockTabs {
+    mask-image: linear-gradient(90deg, black 92%, transparent);
+  }
+  .consoleHead .dockTabs button:last-child {
+    padding-right: 22px;
+  }
+}
+@media (min-width: 721px) {
+  .showcase .workspace > .right {
+    container-type: inline-size;
+  }
+  .showcase .right .graphBar b {
+    font-size: 15px;
+  }
+  .showcase .guide span {
+    font-size: 15px;
+    color: #425366;
+  }
+  .showcase .guide b {
+    display: none;
+  }
+  .showcase .chapters {
+    gap: 4px;
+  }
+  .showcase .chapters button {
+    gap: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .showcase .chapters button span:first-child {
+    font-size: 13px;
+  }
+  .showcase .guide {
+    background: #f9fcfd;
+  }
+}
+@media (min-width: 721px) and (max-width: 1020px) {
+  .showcase .guide span {
+    font-size: 13px;
+  }
+  .showcase .guide b {
+    display: block;
+    font-size: 14px;
+  }
+  .showcase .guide {
+    gap: 7px;
+  }
+}
+@container (min-width:610px) {
+  .flowTrace,
+  .showcase .flowTrace {
+    background: white;
+    padding: 8px 22px 16px;
+  }
+  .flowTrace > svg {
+    display: none;
+  }
+  .flowTrace article,
+  .showcase .flowTrace article {
+    --trace: #315f9f;
+    position: relative;
+    display: grid;
+    align-content: center;
+    grid-template-columns: min(29%, 200px) 1fr;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #e4eaf1;
+    box-shadow: none;
+    padding: clamp(13px, 2vh, 26px) 0;
+    overflow: visible;
+  }
+  .flowTrace article:last-child {
+    border-bottom: none;
+    --trace: #98511c;
+  }
+  .flowTrace article:nth-of-type(2) {
+    --trace: #7651b6;
+  }
+  .flowTrace article:nth-of-type(3) {
+    --trace: var(--mint);
+  }
+  .flowTrace article h3,
+  .showcase .flowTrace article h3 {
+    align-self: start;
+    display: grid;
+    grid-template-columns: 32px auto;
+    grid-column: 1;
+    align-items: center;
+    background: none;
+    color: var(--ink);
+    padding: 3px 0;
+    gap: 6px 9px;
+  }
+  .flowTrace article h3 b {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    color: var(--trace);
+    background: color-mix(in srgb, var(--trace) 10%, white);
+    font: 600 15px var(--mono);
+    position: relative;
+    z-index: 1;
+  }
+  .flowTrace article h3 span,
+  .showcase .flowTrace article h3 span {
+    font-weight: 650;
+    font-size: 15px;
+  }
+  .flowTrace article h3 small {
+    grid-column: 2;
+    margin-left: 0;
+    line-height: 1.6;
+    padding-right: 8px;
+  }
+  .flowTrace article:not(:last-child):before {
+    content: "";
+    position: absolute;
+    top: calc(clamp(13px, 2vh, 26px) + 20px);
+    left: 14px;
+    height: 100%;
+    width: 1px;
+    background: #d7e1eb;
+    z-index: 1;
+  }
+  .flowTrace article > button,
+  .flowTrace article > .lexemes,
+  .flowTrace article > p {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .flowTrace article > button:first-of-type {
+    grid-row: 1;
+    align-self: start;
+  }
+  .flowTrace article:has(.lexemes) > h3,
+  .flowTrace article:nth-of-type(3) h3 {
+    grid-row: 1/3;
+  }
+  .flowTrace article > button,
+  .showcase .flowTrace article > button {
+    border-radius: 6px;
+    min-height: 34px;
+    padding: 6px 10px;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+  .flowTrace article > button > code {
+    font-size: 16px;
+    color: var(--trace);
+    overflow-wrap: anywhere;
+  }
+  .flowTrace article > button em {
+    min-width: 60px;
+    font-size: 14px;
+  }
+  .flowTrace article > button small {
+    font-size: 13px;
+    color: #526a80;
+  }
+  .flowTrace .lexemes {
+    padding: 3px 10px;
+  }
+  .flowTrace .lexemes button {
+    font: 15px var(--mono);
+    background: #edf4ff;
+    padding: 4px 9px;
+  }
+  .flowTrace article:nth-of-type(3) > button {
+    background: #f0faf7;
+  }
+  .flowTrace article:nth-of-type(3) > button:hover {
+    background: #ddf2ee;
+  }
+  .flowTrace article:nth-of-type(3) > button code {
+    font-weight: 650;
+  }
+  .flowTrace article:last-child h3 {
+    grid-row: 1/3;
+  }
+  .flowTrace article:last-child > button:nth-child(odd) {
+    background: #f7f9fb;
+  }
+  .flowTrace article:last-child > button:hover {
+    background: #e9f0f7;
+  }
+}
+@media (min-width: 1020px) and (max-height: 800px) {
+  .showcase .flowTrace article,
+  .flowTrace article {
+    padding-block: 10px;
+  }
+  .showcase .flowTrace {
+    padding-block: 6px;
+  }
+  .showcase .flowTrace article h3 {
+    gap: 4px 9px;
+  }
+  .showcase .flowTrace article > button,
+  .flowTrace article > button {
+    min-height: 30px;
+    padding-block: 4px;
+  }
+  .showcase .flowTrace article:not(:last-child):before {
+    top: 26px;
+  }
+  .showcase .guide span {
+    font-size: 14px;
+  }
+}
+.narrowName {
+  display: none;
+}
+@container (max-width:540px) {
+  .moreViews .normalName {
+    display: none;
+  }
+  .moreViews .narrowName {
+    display: inline;
+  }
+  .moreViews:is([data-active="0"], [data-active="2"], [data-active="5"]) {
+    background: var(--soft);
+    color: var(--mint);
+    font-weight: 650;
+  }
+}

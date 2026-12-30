@@ -1,0 +1,701 @@
+.rvPanel .beOpen {
+  color: var(--mint);
+  font-weight: 600;
+}
+.beDialog {
+  width: min(1220px, 96vw);
+  height: min(866px, 95dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  background: #f5f8fc;
+  color: var(--ink);
+  border: 1px solid #d7e1ed;
+  border-radius: 16px;
+  box-shadow: 0 24px 95px #16335244;
+  font-variant-numeric: tabular-nums;
+}
+.beDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.beDialog::backdrop {
+  background: #17345055;
+  backdrop-filter: blur(3px);
+}
+.beDialog select {
+  position: static;
+  opacity: 1;
+  width: auto;
+  max-width: 190px;
+  min-width: 0;
+  inset: auto;
+  padding: 7px 9px;
+  cursor: pointer;
+  border: 1px solid #c9d6e4;
+  background: white;
+  color: var(--ink);
+  border-radius: 7px;
+  font-size: 13px;
+  font-family: inherit;
+}
+.beDialog small,
+.beHint,
+.beFocus p {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.beHeader,
+.beToolbar,
+.beHeading,
+.beTabs,
+.beChoice,
+.beStatus,
+.beAlgo b,
+.beLegend,
+.beLegend span,
+.bePasses label,
+.beDiffTop label,
+.beCounts strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.beHeader,
+.beToolbar {
+  background: white;
+  flex: none;
+  gap: 12px;
+  padding: 12px 22px;
+}
+.beHeader {
+  font-size: 18px;
+  padding-bottom: 4px;
+}
+.beHeader > svg,
+.beOpen svg {
+  color: var(--mint);
+}
+.beToolbar {
+  padding-block: 6px 0;
+  border-bottom: 1px solid var(--border);
+  min-height: 52px;
+}
+.beTabs {
+  gap: 18px;
+}
+.beTabs button {
+  padding: 12px 7px;
+  font-size: 14px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+.beTabs .on {
+  border-color: var(--mint);
+  color: var(--mint);
+  font-weight: 650;
+}
+.beChoice {
+  background: #f0f4f9;
+  border-radius: 8px;
+  gap: 1px;
+  padding: 3px;
+}
+.beChoice,
+.beToolbar select {
+  margin-bottom: 6px;
+}
+.beChoice button {
+  padding: 5px 14px;
+}
+.beChoice button[aria-pressed="true"] {
+  background: #fff;
+  box-shadow: 0 1px 4px #23385324;
+  color: var(--mint);
+  font-weight: 600;
+}
+.beBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 18px 22px;
+  scrollbar-width: thin;
+}
+.beWaiting {
+  position: absolute;
+  top: 12px;
+  left: 45%;
+  font-size: 13px;
+  color: var(--mint);
+  padding: 8px;
+}
+.beDialog[aria-busy="true"] .beCard {
+  opacity: 0.58;
+  pointer-events: none;
+}
+.beCard {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: white;
+  min-width: 0;
+  overflow: hidden;
+}
+.beHeading {
+  min-height: 48px;
+  padding: 7px 15px;
+  border-bottom: 1px solid #e2e9f1;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.beHeading button {
+  padding: 5px 9px;
+  color: var(--mint);
+}
+.beHeading button.on {
+  background: var(--soft);
+}
+.beDialog .caption {
+  color: var(--muted);
+  background: #f5f8fc;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: default;
+}
+.beStatus {
+  font-size: 12px;
+  gap: 5px;
+  color: var(--umber);
+  white-space: nowrap;
+}
+.beStatus.ok {
+  color: var(--mint);
+}
+.beStatus svg {
+  width: 15px;
+  height: 15px;
+}
+.beAlgo,
+.beVertex {
+  display: grid;
+  grid-template-columns: 1.1fr repeat(6, 1fr);
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  text-align: right;
+  border-radius: 0;
+  padding: 11px 18px;
+  font-size: 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e9eff5;
+}
+.beAlgo > :first-child,
+.beVertex > :first-child {
+  text-align: left;
+}
+.beAlgo .beStatus {
+  justify-content: flex-end;
+}
+.beAlgo b i {
+  border-radius: 50%;
+  height: 13px;
+  width: 13px;
+  border: 1px solid #94a5b9;
+}
+.beAlgo.chosen b i {
+  border: 4px solid var(--mint);
+  background: white;
+}
+.beAlgo.chosen,
+.beVertex.chosen {
+  background: #edf9f6;
+  color: #006d61;
+  box-shadow: inset 3px 0 var(--mint);
+}
+.beAlgo:last-child,
+.beVertex:last-child {
+  border-bottom: 0;
+}
+.beBoard {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  grid-template-rows: clamp(480px, 58vh, 544px);
+  gap: 15px;
+  margin-top: 15px;
+  align-items: stretch;
+}
+.beMap,
+.bePositions {
+  display: flex;
+  flex-direction: column;
+}
+.beMap {
+  background: white;
+}
+.beNetwork {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: radial-gradient(#dde6ef 0.8px, transparent 0.9px);
+  background-size: 16px 16px;
+}
+.beNetwork line {
+  stroke: #b8cadb;
+  stroke-width: 1;
+  opacity: 0.52;
+}
+.beNetwork line.beEdge {
+  stroke: #248e82;
+  stroke-width: 1.8;
+  opacity: 0.88;
+}
+.beNetwork g {
+  cursor: pointer;
+  outline: none;
+}
+.beNetwork g:focus circle,
+.beNetwork g:hover circle {
+  stroke-width: 4;
+}
+.beNetwork text {
+  font-family: var(--mono);
+  text-anchor: middle;
+  pointer-events: none;
+}
+.beWalk {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-block: 1px solid #e5ebf2;
+  background: #f8fbfe;
+}
+.beWalk button {
+  padding: 5px 7px;
+  color: var(--mint);
+  font-size: 12px;
+}
+.beWalk button:last-child {
+  justify-content: center;
+  min-width: 86px;
+}
+.beWalk input {
+  flex: 1;
+  min-width: 45px;
+  cursor: pointer;
+}
+.beLegend {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 10px 12px 4px;
+  font: 13px var(--mono);
+}
+.beLegend span {
+  gap: 5px;
+}
+.beLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.beHint {
+  margin: 12px 2px 2px;
+}
+.beCard .beHint {
+  padding: 10px 15px;
+  margin: 0;
+}
+.beVertex {
+  grid-template-columns: minmax(74px, 1.2fr) 0.65fr 0.8fr 1fr 1fr;
+  padding: 8px 15px;
+  font-size: 13px;
+}
+.beVertex span:first-child {
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.beList {
+  flex: 1;
+  height: 0;
+  min-height: 180px;
+  overflow: auto;
+  scrollbar-width: thin;
+  font-family: var(--mono);
+}
+.beVertex.neighbor {
+  background: #f7fafc;
+}
+.beFocus {
+  background: #f8fbfe;
+  padding: 12px 16px;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.beFocus b {
+  font-family: var(--mono);
+  color: var(--mint);
+}
+.beFocus p {
+  margin: 5px 0 0;
+}
+.beCounts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.beCounts > div {
+  padding: 12px 16px;
+  border-right: 1px solid var(--border);
+}
+.beCounts > div:nth-child(2) {
+  color: #006e63;
+  background: #e7f8f2;
+}
+.beCounts > div:last-child {
+  border-right: none;
+}
+.beCounts strong {
+  font-size: 19px;
+  margin-top: 2px;
+}
+.beCounts svg {
+  width: 17px;
+  height: 17px;
+  opacity: 0.6;
+}
+.beOptions {
+  margin: 14px 0;
+}
+.bePasses {
+  display: flex;
+  gap: 8px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+.bePasses label,
+.beDiffTop label {
+  font-size: 12px;
+  cursor: pointer;
+  gap: 5px;
+}
+.bePasses label {
+  padding: 6px 9px;
+  border: 1px solid #d9e2ec;
+  border-radius: 7px;
+  color: var(--muted);
+}
+.bePasses label.selected {
+  color: #105c54;
+  background: #f0faf7;
+  border-color: #c1e5de;
+}
+.bePasses b {
+  font: 600 12px var(--mono);
+  margin-left: 3px;
+}
+.beDialog input {
+  accent-color: var(--mint);
+  margin: 0;
+}
+.beDiffScroll {
+  max-height: clamp(320px, 49vh, 650px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.beDiffGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 194px minmax(0, 1fr);
+  border-radius: 0;
+  align-items: stretch;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid #e7edf4;
+  padding: 0;
+  gap: 0;
+  white-space: normal;
+  color: var(--ink);
+}
+.beDiffGrid.caption {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f1f5fa;
+}
+.beDiffGrid.caption > span {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 10px;
+}
+.beDiffGrid.caption i {
+  margin-left: auto;
+  font-style: normal;
+}
+.beDiffGrid.caption > span:nth-child(2) {
+  justify-content: center;
+}
+.beWhy {
+  background: #f8fafd;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px;
+}
+.beWhy b {
+  font-weight: 600;
+  color: var(--blue);
+}
+.beInst {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  font: 13px/1.5 var(--mono);
+}
+.beInst em {
+  display: block;
+  color: var(--blue);
+  font-size: 11px;
+  font-style: normal;
+}
+.beInst small {
+  color: #748599;
+}
+.beInst code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.beInst b {
+  text-align: right;
+  color: var(--text);
+  font-weight: 550;
+}
+.beBlank {
+  background: repeating-linear-gradient(
+    135deg,
+    #f7f9fc,
+    #f7f9fc 6px,
+    #f2f5fa 6px,
+    #f2f5fa 7px
+  );
+}
+.beDiffGrid.delete .beInst,
+.beDiffGrid.merge .beInst {
+  background: #fff5ee;
+}
+.beDiffGrid.replace .beInst:first-child {
+  background: #fffaf2;
+}
+.beDiffGrid.replace .beInst:last-child {
+  background: #edfaf6;
+}
+.beDiffGrid.move .beInst {
+  background: #f0edff;
+}
+.beDiffGrid.delete b {
+  color: #b64433;
+}
+.beDiffGrid.merge b {
+  color: #a15826;
+}
+.beDiffGrid.move b {
+  color: #7045b0;
+}
+.beDiffGrid:hover {
+  outline: 1px solid #9acac7;
+  outline-offset: -1px;
+}
+.beDiffGrid:hover .beWhy {
+  background: #e6f2f4;
+}
+@container (max-width:480px) {
+  .rvBar .beOpen svg {
+    display: none;
+  }
+  .rvBar .beOpen {
+    padding-inline: 3px;
+  }
+}
+@media (max-width: 930px) {
+  .beBoard {
+    grid-template-rows: auto auto;
+  }
+  .beNetwork {
+    flex: none;
+    height: 340px;
+  }
+  .bePositions {
+    max-height: 500px;
+  }
+  .beList {
+    height: 300px;
+  }
+  .beBoard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .beList {
+    min-height: 300px;
+  }
+  .beAlgo {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  .beCounts strong {
+    font-size: 16px;
+  }
+  .beCounts > div {
+    padding: 8px;
+  }
+  .beDiffGrid {
+    grid-template-columns: minmax(0, 1fr) 134px minmax(0, 1fr);
+  }
+  .beInst {
+    padding: 7px;
+    grid-template-columns: 25px minmax(0, 1fr) 31px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 720px) {
+  .beDialog {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  .beHeader,
+  .beToolbar {
+    gap: 6px;
+    padding: 7px 10px;
+    flex-wrap: wrap;
+  }
+  .beHeader {
+    font-size: 16px;
+  }
+  .beHeader small,
+  .beHeader button span,
+  .beWaiting {
+    display: none;
+  }
+  .beHeader button {
+    padding: 6px;
+  }
+  .beToolbar {
+    padding-block: 0;
+  }
+  .beTabs {
+    width: 100%;
+    gap: 15px;
+  }
+  .beBody {
+    padding: 10px;
+  }
+  .beHeading {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .beHeading strong {
+    font-size: 13px;
+  }
+  .beHeading select {
+    max-width: 120px;
+  }
+  .beAlgorithms {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+  }
+  .beDialog .beAlgo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: start;
+    border: 0;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+  .beAlgo > * {
+    line-height: 28px;
+  }
+  .beVertex {
+    font-size: 12px;
+    gap: 2px;
+    padding: 8px;
+    grid-template-columns: 1fr 0.6fr 0.85fr 1fr 1fr;
+  }
+  .beBoard {
+    margin-top: 10px;
+    gap: 10px;
+  }
+  .beNetwork {
+    height: auto;
+  }
+  .beCounts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .beCounts strong {
+    font-size: 14px;
+  }
+  .beCounts > div {
+    padding: 7px 10px;
+  }
+  .beCounts > div:nth-child(n + 3) {
+    display: none;
+  }
+  .beOptions .beHeading small {
+    display: none;
+  }
+  .bePasses {
+    gap: 5px;
+    padding: 8px;
+  }
+  .bePasses label {
+    padding: 5px 6px;
+    font-size: 11px;
+  }
+  .beDiffGrid {
+    grid-template-columns: minmax(0, 1fr) 69px minmax(0, 1fr);
+  }
+  .beDiffGrid.caption > span {
+    padding: 6px 5px;
+    display: block;
+  }
+  .beDiffGrid.caption i {
+    display: none;
+  }
+  .beInst {
+    grid-template-columns: 1fr auto;
+    gap: 2px 4px;
+    font-size: 11px;
+    align-content: center;
+  }
+  .beInst code {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .beInst b:before {
+    content: "×";
+  }
+  .beWhy {
+    font-size: 10px;
+    overflow-wrap: anywhere;
+  }
+  .beWhy b {
+    display: block;
+  }
+  .beDiffTop button {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .beHint {
+    padding: 0 4px;
+  }
+}

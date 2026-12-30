@@ -1,0 +1,279 @@
+.calls {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--canvas);
+  overflow: hidden;
+}
+.signatures,
+.callBar,
+.callActions,
+.callLinks,
+.calls h4,
+.frameVars,
+.cells,
+.callHistory > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.signatures,
+.callBar,
+.callActions {
+  padding: 7px 12px;
+  background: white;
+  overflow: auto;
+  flex: none;
+}
+.signatures,
+.callActions {
+  border-bottom: 1px solid var(--border);
+}
+.signatures button,
+.callNotice,
+.frameVars button,
+.frameRow b,
+.cells b,
+.callHistory b,
+.callHistory button:last-child {
+  font: 14px var(--mono);
+}
+.signatures button,
+.callActions button {
+  background: #f0f5fc;
+  color: var(--blue);
+}
+.callBar {
+  padding-bottom: 2px;
+}
+.callBar input {
+  width: 80px;
+  min-width: 32px;
+  flex: 1;
+  accent-color: var(--mint);
+}
+.callBar small,
+.callActions small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.callBar button,
+.callActions button {
+  padding: 6px 8px;
+  gap: 4px;
+}
+.callScroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+}
+.calls h4 {
+  font:
+    600 13px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  margin: 0;
+  padding: 0 0 10px;
+  letter-spacing: 0;
+}
+.calls h4 svg {
+  width: 16px;
+  height: 16px;
+  color: var(--mint);
+}
+.calls small {
+  color: var(--muted);
+  font:
+    12px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.calls h4 small,
+.callNotice small {
+  margin-left: auto;
+}
+.calls p {
+  color: var(--muted);
+  font-size: 12px;
+}
+.callNotice {
+  width: 100%;
+  background: #e5f5f2;
+  border: 1px solid #c3e6e2;
+  color: #09695e;
+  overflow: auto;
+  gap: 10px;
+  margin-bottom: 10px;
+  text-align: left;
+}
+.callNotice span {
+  color: white;
+  background: #08786f;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+.callGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.calls section {
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+}
+.frameList,
+.callHistory {
+  overflow: auto;
+  max-height: 310px;
+}
+.frameRow {
+  border: 1px solid var(--border);
+  border-left: 3px solid #ccd7e6;
+  gap: 9px;
+  min-height: 34px;
+  width: 100%;
+  padding: 6px 9px;
+  color: var(--ink);
+}
+.frameRow + .frameRow {
+  margin-top: 5px;
+}
+.frameRow.chosen {
+  background: #eef5ff;
+  border-color: #b6d1f9;
+  border-left-color: var(--blue);
+  color: #194e9f;
+}
+.frameRow em {
+  font: 12px var(--mono);
+  color: var(--muted);
+  width: auto;
+  min-width: 21px;
+}
+.frameRow b,
+.callHistory b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 20px;
+  font-weight: 600;
+}
+.frameRow b {
+  margin-right: auto;
+}
+.frameRow span {
+  font-size: 11px;
+  color: white;
+  background: var(--blue);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.frameVars {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.frameVars button {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+}
+.frameVars b,
+.callHistory .done button:last-child {
+  color: var(--mint);
+  font-weight: 600;
+}
+.callLinks {
+  margin-top: 6px;
+}
+.callLinks button {
+  color: var(--blue);
+  font-size: 12px;
+  padding: 5px;
+}
+.arrayPanel h4 {
+  padding: 12px 0 7px;
+}
+.arrayPanel small {
+  overflow-wrap: anywhere;
+}
+.cells {
+  flex-wrap: wrap;
+  overflow: auto;
+  padding-bottom: 4px;
+}
+.cells div {
+  width: max-content;
+  display: grid;
+  text-align: center;
+  flex: 1;
+  min-width: 47px;
+  max-width: 105px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: 5px;
+  gap: 3px;
+}
+.cells b {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+  min-width: max-content;
+}
+.cells .touched {
+  background: #fff1d8;
+  border-color: #e4b462;
+  color: #904b11;
+}
+.callHistory {
+  margin-top: 10px;
+}
+.callHistory > div {
+  border-top: 1px solid #edf1f7;
+  justify-content: space-between;
+}
+.callHistory button:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.callHistory button:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+.callHistory .now {
+  background: #eef5ff;
+}
+.callHistory .now b {
+  color: var(--blue);
+}
+@container (min-width:690px) {
+  .callGrid {
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .callScroll {
+    padding: 16px;
+  }
+}
+@container (max-width:395px) {
+  .callActions {
+    flex-wrap: wrap;
+  }
+  .frameRow {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .calls section,
+  .callScroll {
+    padding: 8px;
+  }
+  .frameRow small:first-of-type:not(:last-child) {
+    display: none;
+  }
+}

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="655" viewBox="0 0 1100 655">
+<title>MiniC Studio 编译器架构</title>
+<defs><marker id="head" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path fill="#63809a" d="M0 0L9 4.5L0 9Z"/></marker></defs>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;fill:#17354d;font-size:18px}.key{font-size:22px;font-weight:bold}.sub{font-size:15px;fill:#45637e}.group{fill:#007568;font-size:16px;font-weight:600}</style>
+<rect width="1100" height="655" rx="20" fill="#f6f9fc"/>
+<text x="35" y="44" class="key">MiniC Studio　编译器架构</text><text x="1062" y="44" class="sub" text-anchor="end">1.0　/　C++20</text>
+<text x="36" y="107" class="group">运行入口</text>
+<g transform="translate(166 72)"><rect rx="10" width="428" height="74" fill="#fff" stroke="#c3d5e6"/><text text-anchor="middle" x="214" y="30">原生 CLI</text><text text-anchor="middle" x="214" y="55" class="sub">读取 .mc 文件　·　执行与导出</text></g>
+<g transform="translate(634 72)"><rect rx="10" width="428" height="74" fill="#fff" stroke="#c3d5e6"/><text text-anchor="middle" x="214" y="30">浏览器与 Worker</text><text text-anchor="middle" x="214" y="55" class="sub">Emscripten 编译的 WebAssembly 模块</text></g>
+<path d="M380 146V168H270V190" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M848 146V168H270V190" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<text x="36" y="225" class="group">共用前端</text>
+<g transform="translate(166 192)"><rect rx="10" width="207" height="74" fill="#e0f5f0" stroke="#8ccfc2"/><text text-anchor="middle" x="103.5" y="30">词法分析</text><text text-anchor="middle" x="103.5" y="55" class="sub">Token 与源位置</text></g>
+<g transform="translate(409 192)"><rect rx="10" width="207" height="74" fill="#e0f5f0" stroke="#8ccfc2"/><text text-anchor="middle" x="103.5" y="30">语法分析</text><text text-anchor="middle" x="103.5" y="55" class="sub">递归下降与 AST</text></g>
+<g transform="translate(652 192)"><rect rx="10" width="207" height="74" fill="#e0f5f0" stroke="#8ccfc2"/><text text-anchor="middle" x="103.5" y="30">语义检查</text><text text-anchor="middle" x="103.5" y="55" class="sub">类型与作用域</text></g>
+<g transform="translate(895 192)"><rect rx="10" width="167" height="74" fill="#e0f5f0" stroke="#8ccfc2"/><text text-anchor="middle" x="83.5" y="30">三地址码</text><text text-anchor="middle" x="83.5" y="55" class="sub">控制流与临时量</text></g>
+<path d="M373 229H407" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M616 229H650" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M859 229H893" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M978 266V289H367V309" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<text x="36" y="350" class="group">分析与优化</text>
+<g transform="translate(166 311)"><rect rx="10" width="402" height="74" fill="#fff" stroke="#c3d5e6"/><text text-anchor="middle" x="201" y="30">基本块与数据流</text><text text-anchor="middle" x="201" y="55" class="sub">原始 TAC　·　CFG　·　活跃变量　·　SSA</text></g>
+<g transform="translate(661 311)"><rect rx="10" width="401" height="74" fill="#fff" stroke="#c3d5e6"/><text text-anchor="middle" x="200.5" y="30">可选优化</text><text text-anchor="middle" x="200.5" y="55" class="sub">逐阶段改写　·　优化后的 TAC 与 CFG</text></g>
+<path d="M568 348H659" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M367 385V407H862V427" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M862 385V407H367V427" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<text x="36" y="468" class="group">目标与执行</text>
+<g transform="translate(166 429)"><rect rx="10" width="402" height="74" fill="#edf0ff" stroke="#b9c4e6"/><text text-anchor="middle" x="201" y="30">栈式后端</text><text text-anchor="middle" x="201" y="55" class="sub">指令生成与校验 → 栈式 VM / 现场调试</text></g>
+<g transform="translate(661 429)"><rect rx="10" width="401" height="74" fill="#edf0ff" stroke="#b9c4e6"/><text text-anchor="middle" x="200.5" y="30">RV32IM 后端</text><text text-anchor="middle" x="200.5" y="55" class="sub">寄存器分配 → 编码 → 指令模拟器</text></g>
+<path d="M367 503V526H615V547" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<path d="M862 503V526H615V547" fill="none" stroke="#63809a" stroke-width="2" marker-end="url(#head)"/>
+<text x="36" y="586" class="group">检验与输出</text>
+<g transform="translate(166 549)"><rect rx="10" width="896" height="74" fill="#e0f5f0" stroke="#8ccfc2"/><text text-anchor="middle" x="448" y="30">输出、返回值、顶层内存与运行错误对照</text><text text-anchor="middle" x="448" y="55" class="sub">交互式回放　·　阶段耗时　·　差分测试与缩减　·　JSON、SVG、HTML 和验收包</text></g>
+</svg>

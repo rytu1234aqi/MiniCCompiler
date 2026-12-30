@@ -1,0 +1,38 @@
+{
+  "scopeName": "source.minic",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.minic",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.minic",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "storage.type.minic",
+      "match": "\\b(int|bool|void)\\b"
+    },
+    {
+      "name": "keyword.control.minic",
+      "match": "\\b(if|else|while|for|return|break|continue)\\b"
+    },
+    {
+      "name": "constant.language.minic",
+      "match": "\\b(true|false)\\b"
+    },
+    {
+      "name": "constant.numeric.minic",
+      "match": "\\b[0-9]+\\b"
+    },
+    {
+      "name": "entity.name.function.minic",
+      "match": "\\b[a-zA-Z_]\\w*(?=\\s*\\()"
+    },
+    {
+      "name": "keyword.operator.minic",
+      "match": "[+*/%!=<>&|\\-]+"
+    }
+  ]
+}

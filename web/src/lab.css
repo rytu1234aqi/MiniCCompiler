@@ -1,0 +1,303 @@
+.toggle {
+  margin-right: 0;
+}
+.passMenu {
+  position: relative;
+  z-index: 12;
+}
+.passButton {
+  font-weight: 600;
+  background: var(--panel);
+  color: var(--mint);
+  border: 1px solid var(--border);
+  margin-right: 7px;
+  padding: 8px 10px;
+}
+.passMenu section {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 9px);
+  width: 290px;
+  max-height: calc(100dvh - 78px);
+  overflow: auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 36px #19395528;
+  border: 1px solid var(--border);
+  padding: 12px 15px;
+}
+.passMenu section > small {
+  display: block;
+  margin: 8px 0 10px;
+}
+.passMenu .detail {
+  display: flex;
+  gap: 5px;
+}
+.passMenu .detail:last-child {
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+  padding-top: 10px;
+}
+.passMenu label {
+  display: flex;
+  align-items: center;
+  padding: 9px 3px;
+  font-size: 13px;
+  gap: 9px;
+  cursor: pointer;
+}
+.passMenu label:hover {
+  background: var(--panel);
+}
+.passMenu input {
+  accent-color: var(--mint);
+  width: 15px;
+  height: 15px;
+  margin: 0 2px;
+}
+.passMenu label small {
+  margin-left: auto;
+  font: 11px var(--mono);
+}
+.issues > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.issues button {
+  white-space: normal;
+  text-align: left;
+}
+.issues .remedy {
+  color: var(--mint);
+  background: var(--soft);
+  white-space: nowrap;
+}
+.passBar {
+  gap: 4px;
+}
+.passInfo {
+  padding: 11px 16px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.65;
+  border-bottom: 1px solid var(--border);
+}
+.passInfo strong {
+  color: var(--mint);
+  margin-right: 13px;
+}
+.passRows button {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+}
+.passRows .changed small {
+  color: #21665f;
+}
+.validation {
+  padding: 15px 24px;
+}
+.validation h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--mint);
+}
+.validation p {
+  margin: 12px 0;
+  line-height: 1.7;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.metrics span {
+  background: var(--panel);
+  padding: 16px;
+  border-radius: 10px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.metrics strong {
+  display: block;
+  font: 600 21px var(--mono);
+  color: var(--mint);
+  padding-top: 5px;
+}
+.heat {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+.heat .detail,
+.machineLine {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.heat input {
+  accent-color: var(--mint);
+  flex: 1;
+  min-width: 48px;
+}
+.heat button,
+.heat .select {
+  padding: 6px;
+}
+.heat .select {
+  color: var(--mint);
+  max-width: 148px;
+  overflow: hidden;
+}
+.heat .detail small {
+  font: 13px var(--mono);
+  padding: 0 6px;
+}
+.heat > small {
+  display: block;
+  color: var(--umber);
+  padding: 3px;
+}
+.machineLine {
+  padding: 4px 0 0;
+}
+.machineLine button {
+  font: 13px var(--mono);
+  color: var(--text);
+}
+.machineLine button:first-child {
+  color: var(--blue);
+  background: #eef4ff;
+  padding-inline: 9px;
+  margin-right: 6px;
+}
+.machineLine strong {
+  font-weight: 500;
+  padding-left: 9px;
+  border-left: 1px solid #c1d5ed;
+}
+.nodeHead strong {
+  font: 600 14px var(--mono);
+  margin-left: 5px;
+}
+.node.currentBlock {
+  border-color: var(--mint);
+  box-shadow:
+    0 0 0 4px #07835a33,
+    0 5px 15px #00766b25;
+}
+.instruction[data-access] {
+  box-shadow: inset 4px 0 var(--purple);
+  color: var(--purple);
+}
+.instruction[data-access="写"] {
+  box-shadow: inset 4px 0 var(--blue);
+  color: var(--blue);
+}
+.instruction strong {
+  margin-left: auto;
+  font-size: 12px;
+}
+.instruction.executing {
+  background: var(--mint) !important;
+  color: white;
+}
+.drawing g[data-count] text {
+  font: 600 15px var(--mono);
+  paint-order: stroke;
+  stroke: var(--canvas);
+  stroke-width: 5px;
+}
+.travelling polyline {
+  stroke-dasharray: 8 5;
+  animation: travel 0.5s linear infinite;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .travelling polyline {
+    animation: none;
+  }
+}
+@media (max-width: 720px) {
+  .zoom {
+    top: 6px;
+    right: 6px;
+    bottom: auto;
+    flex-direction: column;
+    font-size: 10px;
+  }
+  .zoom button {
+    padding: 6px;
+  }
+  header:not(.showcase header) {
+    padding: 0 5px;
+  }
+  .passButton {
+    padding: 6px;
+    margin: 0 2px;
+    font-size: 12px;
+  }
+  .passButton svg {
+    display: none;
+  }
+  .passMenu section {
+    position: fixed;
+    top: 49px;
+    right: 10px;
+  }
+  .heat {
+    padding: 2px 6px;
+  }
+  .heat button,
+  .heat .select {
+    padding: 4px;
+  }
+  .heat .detail small {
+    font-size: 11px;
+  }
+  .passBar {
+    padding: 0 5px;
+  }
+  .passInfo {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+  .tools {
+    padding-inline: 8px;
+  }
+  .tools .switch button {
+    padding: 4px 7px;
+  }
+  .issues {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 370px) {
+  header .toggle {
+    display: none;
+  }
+}
+@media (max-width: 405px) {
+  header .select {
+    max-width: 103px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  header button,
+  .run,
+  .present {
+    padding-inline: 5px;
+  }
+}

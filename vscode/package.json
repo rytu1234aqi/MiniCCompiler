@@ -1,0 +1,106 @@
+{
+  "name": "minic-studio",
+  "displayName": "MiniC Studio",
+  "description": "离线编译和运行 MiniC，查看诊断、三地址码及栈机指令。Windows x64 支持 raylib 时钟。",
+  "version": "1.0.0",
+  "publisher": "minic-course",
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Education"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onLanguage:minic"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "minic",
+        "aliases": [
+          "MiniC",
+          "minic"
+        ],
+        "extensions": [
+          ".mc"
+        ],
+        "configuration": "./language.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "minic",
+        "scopeName": "source.minic",
+        "path": "./syntax.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "minic.run",
+        "title": "MiniC: 编译并运行",
+        "icon": "$(play)"
+      },
+      {
+        "command": "minic.compile",
+        "title": "MiniC: 编译并查看三地址码和目标指令",
+        "icon": "$(symbol-operator)"
+      },
+      {
+        "command": "minic.newClock",
+        "title": "MiniC: 新建图形时钟示例"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "minic.run",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus && editorLangId == minic"
+      },
+      {
+        "command": "minic.compile",
+        "key": "ctrl+shift+enter",
+        "mac": "cmd+shift+enter",
+        "when": "editorTextFocus && editorLangId == minic"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "minic.run",
+          "when": "resourceLangId == minic",
+          "group": "navigation@1"
+        },
+        {
+          "command": "minic.compile",
+          "when": "resourceLangId == minic",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MiniC",
+      "properties": {
+        "minic.optimization": {
+          "type": "string",
+          "scope": "resource",
+          "enum": [
+            "O0",
+            "O1",
+            "O2",
+            "O3"
+          ],
+          "default": "O2",
+          "description": "普通程序的优化级别。图形宿主固定使用 O0。"
+        }
+      }
+    }
+  }
+}

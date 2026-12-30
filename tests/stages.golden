@@ -1,0 +1,37 @@
+[tokens]
+1:1	KW	int
+1:5	IDENT	x
+1:6	OP	=
+1:7	INT	2
+1:8	OP	+
+1:9	INT	3
+1:10	OP	*
+1:11	INT	4
+1:12	DELIM	;
+[ast]
+Program
+  Declarations int
+    Decl x : int
+      Binary + : int
+        Int 2 : int
+        Binary * : int
+          Int 3 : int
+          Int 4 : int
+[symbols]
+name	type	scope	slot	line:col
+x	int	0	0	1:5
+[semantic]
+PASS
+[tac]
+%t0 = 3 * 4
+%t1 = 2 + %t0
+x = %t1
+[optimized]
+x = 14
+[target]
+0	PUSH 14
+1	STORE 0
+2	HALT
+[result]
+x = 14
+steps = 3

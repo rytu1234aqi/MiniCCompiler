@@ -1,0 +1,8 @@
+* text=auto
+*.mc text eol=lf
+*.golden text eol=lf
+*.cmd text eol=crlf
+*.svg text eol=lf
+*.wasm binary
+*.bin binary
+*.zip binary

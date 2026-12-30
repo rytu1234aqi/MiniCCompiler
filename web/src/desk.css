@@ -1,0 +1,640 @@
+.file {
+  gap: 3px;
+  padding: 0 10px 0 15px;
+}
+.nextPane {
+  display: none;
+}
+.fileName {
+  margin-left: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.file button {
+  padding: 5px;
+}
+.fontControls {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: white;
+  margin: 0 3px;
+}
+.fontControls button {
+  font-size: 12px;
+  padding: 4px;
+}
+.fontControls svg {
+  width: 13px;
+  height: 13px;
+}
+.saveStatus {
+  color: var(--mint);
+}
+.menuRoot {
+  position: relative;
+}
+.fly {
+  width: 280px;
+  max-height: calc(100dvh - 125px);
+  overflow: auto;
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  z-index: 19;
+  background: #fff;
+  box-shadow: 0 12px 42px #23466924;
+  font:
+    13px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.library .fly {
+  position: fixed;
+  top: 104px;
+  left: 12px;
+  width: min(330px, 95vw);
+}
+.fly b,
+.fly > small {
+  display: block;
+  padding: 5px 9px;
+}
+.fly > small {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.fly > button,
+.recents button {
+  gap: 13px;
+  padding: 10px 9px;
+  text-align: left;
+  width: 100%;
+}
+.fly button span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 550;
+}
+.fly button span small {
+  display: block;
+  margin-top: 4px;
+  font-weight: 400;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fly > button svg,
+.recents svg {
+  width: 19px;
+  height: 19px;
+  color: var(--mint);
+}
+.fly .morePanel {
+  border-top: 1px solid var(--border);
+  margin-top: 5px;
+  padding-top: 13px;
+}
+.layoutButton {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 8px 11px;
+}
+.recents {
+  max-height: 40vh;
+  overflow: auto;
+}
+.panels {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.panels:not(.grid1) {
+  grid-template-columns: var(--col) 1px minmax(0, 1fr);
+}
+.grid3,
+.grid4 {
+  grid-template-rows: var(--row) 1px minmax(0, 1fr);
+}
+.pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.pane0 {
+  grid-area: 1 / 1;
+}
+.pane1 {
+  grid-area: 1 / 3;
+}
+.pane2 {
+  grid-area: 3 / 1;
+}
+.pane3 {
+  grid-area: 3 / 3;
+}
+.grid3 .pane1 {
+  grid-row: 1 / -1;
+}
+.grip.col {
+  grid-row: 1 / -1;
+  grid-column: 2;
+  background: #cad6e3;
+}
+.grip.row {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  cursor: row-resize;
+  background: #cad6e3;
+}
+.grip.row:after {
+  inset: -4px 0;
+}
+.grid3 .grip.row {
+  grid-column: 1;
+}
+.grip:is(:hover, :focus-visible, :active) {
+  background: var(--mint);
+  box-shadow: 0 0 0 1px #00766b55;
+  outline: 0;
+}
+.panels.focused {
+  grid-template: 100% / 100%;
+}
+.focused .pane:not(.zoomed),
+.focused .grip {
+  display: none;
+}
+.focused .zoomed {
+  grid-area: 1 / 1;
+}
+.panels:not(.grid1) .tabbar {
+  height: 39px;
+  padding: 0 7px 0 4px;
+  background: #f3f7fb;
+}
+.panels:not(.grid1) .tabbar button {
+  padding: 6px;
+}
+.tabbar .select {
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mint);
+  padding: 5px;
+}
+.tabbar .select svg {
+  margin-left: 2px;
+  width: 14px;
+}
+.handle {
+  cursor: grab;
+  color: #7a91a9;
+}
+.grid1 .tabbar > button {
+  padding: 5px;
+}
+.panels nav button {
+  padding: 0 clamp(7px, 0.74vw, 14px);
+}
+@container (max-width:610px) {
+  .pane .tools {
+    padding: 0 9px;
+    gap: 5px;
+    height: 41px;
+  }
+  .pane .tools button,
+  .pane .tools .select {
+    padding: 5px 6px;
+  }
+  .pane .legend {
+    display: none;
+  }
+  .pane .split {
+    min-width: 340px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pane .split > * {
+    padding: 7px 9px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .pane .split button {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pane .split button small {
+    max-width: 100%;
+    text-align: left;
+    font-size: 11px;
+  }
+  .pane .split em {
+    min-width: 17px;
+  }
+  .pane .compare {
+    padding: 6px 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pane .compare span {
+    font-size: 12px;
+  }
+  .pane .watch {
+    padding: 4px 9px;
+  }
+  .pane .vm .scroll + .scroll {
+    min-width: 128px;
+  }
+  .pane .vm .listing section button + button {
+    min-width: 115px;
+  }
+  .pane .vm .listing small {
+    display: none;
+  }
+  .pane .debug {
+    gap: 0;
+  }
+  .pane .heat {
+    padding: 3px 7px;
+  }
+  .pane .heat button,
+  .pane .heat .select {
+    padding: 4px;
+  }
+  .pane .breakline {
+    gap: 3px;
+    padding: 4px 9px;
+  }
+  .pane .zoom {
+    right: 6px;
+    bottom: 6px;
+  }
+  .pane .zoom button {
+    padding: 5px;
+  }
+}
+@container (max-width:470px) {
+  .pane .tools:not(.debug) small {
+    display: none;
+  }
+  .pane .tools {
+    padding: 0 5px;
+  }
+  .pane .tools b {
+    font-size: 12px;
+  }
+  .pane .tools button {
+    font-size: 12px;
+  }
+  .pane .breakline small {
+    display: none;
+  }
+  .pane .passInfo {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .pane .zoom {
+    bottom: auto;
+    top: 6px;
+    flex-direction: column;
+    font-size: 10px;
+  }
+}
+.stats {
+  padding: 18px 20px;
+  font-size: 13px;
+  color: var(--text);
+}
+.statsTitle,
+.meter,
+.measure,
+.passMeasure,
+.inspectRow,
+.dockTabs,
+.outSummary,
+.stdout {
+  display: flex;
+  align-items: center;
+}
+.statsTitle {
+  font-weight: 600;
+  gap: 7px;
+}
+.statsTitle svg {
+  color: var(--mint);
+  width: 18px;
+}
+.statsTitle strong {
+  margin-left: auto;
+  color: var(--mint);
+  font-size: 12px;
+  background: var(--soft);
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+.delta {
+  color: var(--muted);
+  margin: 14px 0;
+}
+.delta b {
+  font: 600 28px var(--mono);
+  color: var(--mint);
+  margin-right: 7px;
+}
+.meter {
+  display: grid;
+  grid-template-columns: 50px 1fr 50px;
+  margin: 12px 0;
+}
+.meter span {
+  height: 9px;
+  border-radius: 8px;
+  background: #eff4f9;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: #689bde;
+}
+.meter + .meter i {
+  background: #12a292;
+}
+.meter strong {
+  text-align: right;
+  font-family: var(--mono);
+}
+.measure,
+.passMeasure {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  border-bottom: 1px solid #edf1f5;
+  padding: 7px 6px;
+}
+.measure:has(b) {
+  background: var(--panel);
+  margin-top: 20px;
+  border-radius: 6px;
+}
+.measure span,
+.measure b:not(:first-child),
+.passMeasure span {
+  text-align: right;
+}
+.measure span,
+.passMeasure span {
+  font: 14px var(--mono);
+}
+.passMeasure {
+  grid-template-columns: 1fr 1fr;
+}
+.stats h4 {
+  margin: 18px 5px 4px;
+}
+.stats p {
+  font-size: 12px;
+  margin: 12px 4px;
+  line-height: 1.6;
+}
+.console.expanded {
+  height: 36vh;
+}
+.consoleHead {
+  gap: 7px;
+}
+.dockTabs {
+  overflow: auto;
+  scrollbar-width: none;
+  height: 100%;
+  min-width: 0;
+}
+.dockTabs button {
+  padding: 0 12px;
+  height: 100%;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.dockTabs .selected {
+  border-color: var(--mint);
+}
+.consoleHead > span,
+.consoleHead > small {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.outSummary {
+  min-height: 0;
+  align-items: flex-start;
+  overflow: auto;
+  padding: 6px 20px 12px;
+  gap: 12px;
+}
+.outSummary .values {
+  overflow: visible;
+  padding: 0;
+}
+.sampleOut,
+.stdout pre,
+.printPreview {
+  font: 14px/1.55 var(--mono);
+  color: var(--mint);
+  background: #ebf9f6;
+  border: 1px solid #bfe9e1;
+  border-radius: 7px;
+}
+.sampleOut,
+.sampleOut:disabled {
+  padding: 10px 14px;
+  opacity: 1;
+  white-space: pre;
+  flex-shrink: 0;
+}
+.stdout {
+  align-items: flex-start;
+  gap: 8px;
+  padding: 4px 20px 10px;
+  min-height: 0;
+  flex: 1;
+}
+.stdout pre,
+.printPreview {
+  padding: 8px 14px;
+  margin: 0;
+  max-height: 100%;
+  overflow: auto;
+  flex: 1;
+  user-select: text;
+}
+.printPreview {
+  margin: 0 8px;
+  max-height: 108px;
+}
+.inspectRow {
+  padding: 7px 20px;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow: auto;
+}
+.inspectRow code {
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font: 14px var(--mono);
+}
+.inspectRow b {
+  color: var(--mint);
+  margin-left: 9px;
+}
+@media (max-width: 1100px) {
+  .layoutButton span,
+  .layoutButton svg:last-child {
+    display: none;
+  }
+  .file {
+    padding-left: 7px;
+    gap: 1px;
+  }
+  .file button {
+    padding: 4px;
+  }
+  .fileName {
+    margin: 0 3px;
+  }
+  .consoleHead {
+    padding: 0 8px;
+  }
+  .dockTabs button {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 950px) {
+  .consoleHead small:last-of-type {
+    display: none;
+  }
+  .layoutButton {
+    padding: 6px;
+  }
+  .fileName {
+    font-size: 12px;
+  }
+  .fontControls {
+    margin: 0;
+  }
+  .file > svg {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .panels .nextPane {
+    display: flex;
+    font: 12px var(--mono);
+    color: var(--blue);
+    background: white;
+  }
+  .panels .tabbar .handle {
+    display: none;
+  }
+  .tabbar .select svg:first-child {
+    display: block;
+  }
+  .panels:not(.grid1, .focused) {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scroll-snap-type: y proximity;
+  }
+  .panels:not(.grid1, .focused) .pane {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+  .layouts .fly {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 49px;
+  }
+  .library .fly {
+    top: 83px;
+  }
+  main:not(.showcase) header {
+    gap: 1px;
+    padding: 0 3px;
+  }
+  .layoutButton {
+    padding: 4px;
+  }
+  .layoutButton svg {
+    width: 15px;
+  }
+  .consoleHead {
+    gap: 2px;
+    padding: 0 5px;
+  }
+  .consoleHead span {
+    margin-left: 2px;
+  }
+  .consoleHead small {
+    display: none;
+  }
+  .consoleHead > button {
+    padding: 3px;
+  }
+  .dockTabs button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .outSummary {
+    padding: 5px 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .sampleOut,
+  .sampleOut:disabled {
+    padding: 5px 9px;
+    font-size: 13px;
+  }
+  .inspectRow {
+    padding: 4px 8px;
+  }
+  .saveStatus {
+    display: none;
+  }
+  header .select {
+    max-width: 91px;
+  }
+  .file > svg {
+    display: block;
+  }
+}
+@media (max-width: 425px) {
+  header .toggle {
+    display: none;
+  }
+  .passButton {
+    max-width: 47px;
+  }
+}
+@media (max-width: 355px) {
+  main:not(.showcase) header .select {
+    max-width: 72px;
+  }
+  main:not(.showcase) header button {
+    padding-inline: 4px;
+  }
+  .file > svg {
+    display: none;
+  }
+}

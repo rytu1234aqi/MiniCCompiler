@@ -1,0 +1,521 @@
+.rvPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+  font-size: 13px;
+  color: var(--ink);
+  container-type: inline-size;
+}
+.rvPanel[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+.rvPanel select {
+  position: static;
+  opacity: 1;
+  width: auto;
+  max-width: 148px;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid #cfdae7;
+  border-radius: 6px;
+  padding: 5px 6px;
+  background: white;
+}
+.rvPanel button {
+  padding: 6px 8px;
+  gap: 5px;
+  flex: none;
+  font-size: 13px;
+}
+.rvPanel button.active {
+  color: #006e63;
+  background: #dcf4ef;
+  font-weight: 600;
+}
+.rvPanel small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.rvFlex {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  padding: 8px 12px;
+  white-space: nowrap;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.rvFlex b {
+  color: var(--ink);
+}
+.rvScroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #bdccda transparent;
+}
+.rvPanel :is(code, .rvLine, .rvTrack) {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.rvBar,
+.rvTAC,
+.rvVerdict,
+.rvNow,
+.rvLayout {
+  border-bottom: 1px solid var(--border);
+}
+.rvBar {
+  gap: 3px;
+  min-height: 44px;
+}
+.rvTAC {
+  background: #f5f9ff;
+  gap: 10px;
+  padding: 9px 12px;
+}
+.rvTAC button,
+.rvTAC button:disabled {
+  background: #e2ecfd;
+  color: #245bb1;
+  font: 600 12px var(--mono);
+  opacity: 1;
+}
+.rvTAC code {
+  font-size: 14px;
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.rvTableTitle {
+  background: #f7f9fc;
+  color: #647993;
+  font-weight: 500;
+  font-size: 12px;
+  min-height: 32px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+.rvCols,
+.rvPanel .rvInterval,
+.rvCompareRow {
+  display: grid;
+  gap: 10px;
+  padding: 0 13px;
+  text-align: left;
+  border-radius: 0;
+}
+.rvPanel .rvCols {
+  grid-template-columns: 74px 78px minmax(140px, 1fr) 38px;
+}
+.rvPanel .rvCols span:last-child {
+  text-align: right;
+}
+.rvPanel .rvLine {
+  border-left: 3px solid transparent;
+  height: 32px;
+  padding: 0 13px 0 10px;
+  gap: 10px;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.rvLine span {
+  color: #647893;
+}
+.rvLine span:nth-child(2) {
+  color: #736491;
+}
+.rvLine code {
+  font-size: 14px;
+  color: #1c3046;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rvLine b {
+  color: var(--blue);
+}
+.rvLine .store,
+.rvLine .load {
+  color: #027e6c;
+}
+.rvLine .call,
+.rvLine .return,
+.rvLine .branch {
+  color: var(--purple);
+}
+.rvLine .io {
+  color: #a64f1d;
+}
+.rvLine em {
+  font: 11px var(--mono);
+  color: #657d94;
+  margin-left: 12px;
+}
+.rvPanel .rvLine.rvCurrent {
+  background: #dcf5ef;
+  border-left-color: var(--mint);
+}
+.rvLine.rvCurrent span:first-child {
+  color: var(--mint);
+  font-weight: bold;
+}
+.rvLinked {
+  background: #f0f6ff;
+}
+.rvMetrics {
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  background: #f8fafd;
+  color: var(--muted);
+  padding: 12px 14px;
+}
+.rvMetrics b,
+.rvLayout b,
+.rvVerdict b {
+  font: 600 14px var(--mono);
+  margin-left: 3px;
+}
+.rvLayout {
+  justify-content: space-between;
+  gap: 9px;
+}
+.rvPanel .rvInterval {
+  grid-template-columns: minmax(90px, 1.1fr) minmax(110px, 1.6fr) 78px;
+  align-items: center;
+  width: 100%;
+}
+.rvPanel button.rvInterval {
+  min-height: 36px;
+  font: 13px var(--mono);
+  color: var(--ink);
+  border-bottom: 1px solid #f0f3f7;
+}
+.rvInterval span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rvInterval span:first-child small {
+  display: inline-block;
+  min-width: 34px;
+  color: #718299;
+}
+.rvInterval span:last-child {
+  text-align: right;
+}
+.rvInterval.rvActive {
+  background: #f0f8ff;
+}
+.rvTrack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  min-height: 28px;
+  overflow: hidden;
+}
+.rvTrack:before,
+.rvTrack i {
+  position: absolute;
+  content: "";
+  height: 8px;
+  border-radius: 4px;
+  width: 100%;
+  background: #edf2f7;
+}
+.rvTrack i {
+  background: #67bdaf;
+  min-width: 3px;
+}
+.rvSpilled .rvTrack i {
+  background: #f1af64;
+}
+.rvTrack small {
+  font-family: var(--mono);
+  font-size: 11px;
+  z-index: 1;
+  background: #ffffffcb;
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: auto;
+  color: var(--ink);
+}
+.rvPanel button.rvInterval span:last-child {
+  color: var(--mint);
+  font-weight: 600;
+}
+.rvPanel button.rvSpilled span:last-child {
+  color: #a75c13;
+}
+.rvExplain,
+.rvHint {
+  padding: 14px;
+  color: var(--text);
+  line-height: 1.85;
+  background: #f7f9fc;
+  overflow-wrap: anywhere;
+}
+.rvExplain p {
+  margin: 4px 0;
+}
+.rvVerdict {
+  padding: 13px 14px;
+  gap: 12px;
+  color: #914a11;
+  background: #fff7e8;
+}
+.rvVerdict svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.rvVerdict strong {
+  font-size: 14px;
+}
+.rvVerdict span {
+  color: var(--text);
+}
+.rvVerdict.equal {
+  background: linear-gradient(105deg, #e6f9f2, #f0f8fc);
+  color: #007358;
+}
+.rvVerdict.different {
+  background: #fff0ef;
+  color: #b6303c;
+}
+.rvVerdict.idle {
+  background: var(--panel);
+  color: var(--muted);
+}
+.rvTop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 12px 6px;
+  gap: 8px;
+}
+.rvTop div {
+  border: 1px solid #dce5ef;
+  border-radius: 7px;
+  padding: 8px 10px;
+  background: #fafcff;
+  display: grid;
+  gap: 4px;
+}
+.rvTop small {
+  color: var(--blue);
+  font: 600 12px var(--mono);
+}
+.rvTop code {
+  font-size: 14px;
+  font-weight: 600;
+}
+.rvNow {
+  justify-content: space-between;
+  padding: 7px 13px 12px;
+}
+.rvNow code {
+  font-size: 14px;
+  color: var(--blue);
+}
+.rvNow b {
+  font: 600 13px var(--mono);
+  color: var(--mint);
+}
+.rvLegend {
+  justify-content: space-between;
+  padding: 5px 12px;
+}
+.rvLegend button {
+  font-size: 12px;
+  color: var(--blue);
+}
+.rvRegGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 12px 12px;
+  column-gap: 14px;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(16, 1fr);
+}
+.rvRegGrid > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 27px;
+  border-bottom: 1px solid #eff3f8;
+  padding: 0 6px;
+  font: 13px var(--mono);
+}
+.rvRegGrid small {
+  min-width: 29px;
+  font: 12px var(--mono);
+  color: #8393a6;
+}
+.rvRegGrid code {
+  margin-left: auto;
+  color: #2e4562;
+}
+.rvRegGrid b {
+  color: var(--ink);
+}
+.rvRegGrid > div.rvChanged {
+  border-radius: 4px;
+  background: #d6f4ec;
+  border-bottom-color: #b9edde;
+}
+.rvChanged :is(code, b, small) {
+  color: #006b60;
+  font-weight: bold;
+}
+.rvControls {
+  border-top: 1px solid var(--border);
+  background: #fbfcfe;
+  flex: none;
+}
+.rvControls .rvFlex {
+  padding: 7px 11px;
+  gap: 4px;
+}
+.rvControls .rvFlex + .rvFlex {
+  padding-top: 0;
+  gap: 12px;
+}
+.rvControls button {
+  padding: 6px;
+}
+.rvPanel .rvPlay,
+.rvPanel .rvPlay:hover {
+  background: var(--mint);
+  color: white;
+  padding: 6px 11px;
+}
+.rvControls input {
+  flex: 1;
+  min-width: 36px;
+  margin: 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.rvControls small {
+  font-family: var(--mono);
+}
+.rvMemory {
+  padding: 0 12px 10px;
+}
+.rvMemory h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.rvPanel .rvMemLine {
+  display: grid;
+  grid-template-columns: 98px 1fr auto;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 6px;
+  background: #f7f9fd;
+  border-radius: 5px;
+  margin-bottom: 3px;
+  overflow: auto;
+  text-align: left;
+}
+.rvMemLine code {
+  color: var(--blue);
+}
+.rvMemLine b {
+  font: 600 13px var(--mono);
+  color: var(--mint);
+}
+.rvPanel .rvCompareRow {
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.rvCompareRow code {
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.rvCompareRow code:last-child {
+  color: var(--mint);
+}
+@container (max-width:440px) {
+  .rvPanel .rvFlex {
+    padding-left: 7px;
+    padding-right: 7px;
+    gap: 4px;
+  }
+  .rvPanel button {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+  .rvPanel .rvLine {
+    font-size: 12px;
+    padding: 0 9px 0 6px;
+  }
+  .rvPanel .rvCols {
+    grid-template-columns: 61px 63px minmax(138px, 1fr) 26px;
+    gap: 6px;
+  }
+  .rvLine code {
+    font-size: 12px;
+  }
+  .rvVerdict span,
+  .rvVerdict strong {
+    font-size: 12px;
+  }
+  .rvRegGrid {
+    padding: 0 6px 6px;
+    gap: 0 6px;
+  }
+  .rvRegGrid > div,
+  .rvRegGrid code,
+  .rvTop code {
+    font-size: 12px;
+  }
+  .rvRegGrid small {
+    min-width: 24px;
+  }
+  .rvTop div {
+    padding: 7px;
+  }
+  .rvTop {
+    margin: 7px;
+    gap: 4px;
+  }
+  .rvMetrics span,
+  .rvLayout span,
+  .rvBar select {
+    font-size: 12px;
+  }
+  .rvControls .rvFlex + .rvFlex {
+    padding-top: 0;
+  }
+}
+@container (max-width:350px) {
+  .rvRegGrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .rvTop code {
+    font-size: 10px;
+  }
+  .rvNow code {
+    font-size: 12px;
+  }
+  .rvVerdict .spacer {
+    display: none;
+  }
+}

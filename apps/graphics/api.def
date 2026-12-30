@@ -1,0 +1,11 @@
+// MiniC function signatures shared by the compiler, the host and VS Code.
+MC(int, TimePart, int part, int utc)
+MC(int, Toggle, int key)
+MC(int, RGB, int red, int green, int blue)
+MC(int, PolarX, int radius, int angle)
+MC(int, PolarY, int radius, int angle)
+MC(void, ClearScreen, int color)
+MC(void, Circle, int x, int y, int radius, int color)
+MC(void, Line, int x1, int y1, int x2, int y2, int width, int color)
+MC(void, Number, int value, int digits, int x, int y, int size, int color)
+MC(void, Glyph, int ascii, int x, int y, int size, int color)

@@ -1,0 +1,31 @@
+.tools/
+build*/
+web/node_modules/
+web/dist/
+web/public/wasm/
+web/generated/
+outputs/
+*.log
+*.tsbuildinfo
+
+# Temporary work, editor settings and local tool environments
+/tmp/
+/.vscode/
+/.vs/
+/.idea/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+
+# Local course notes and the private handover packager.
+# GitHub displays .github/README.md. The Web build reads docs/MiniC.ebnf.
+/README.md
+/CHANGELOG.md
+/docs/**/*.md
+/scripts/release.py
+*.docx
+*.pptx
+*.vsix
+*.zip

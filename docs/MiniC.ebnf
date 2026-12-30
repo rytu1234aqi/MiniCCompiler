@@ -1,0 +1,36 @@
+(* MiniC Studio 1.0. String literals are terminals. Empty source is a valid script. *)
+program       = { function | statement } ;
+function      = ( scalar | "void" ), identifier, "(", [ "void" | params ], ")", block ;
+params        = param, { ",", param } ;
+param         = scalar, identifier, [ "[", "]" ] ;
+scalar        = "int" | "bool" ;
+block         = "{", { statement }, "}" ;
+statement     = block | ";" | declaration, ";" | action, ";"
+              | "if", "(", expr, ")", statement, [ "else", statement ]
+              | "while", "(", expr, ")", statement
+              | "for", "(", [ declaration | action ], ";", [ expr ], ";", [ action ], ")", statement
+              | ( "break" | "continue" ), ";"
+              | "print", "(", expr, ")", ";"
+              | "return", [ expr ], ";" ;
+declaration   = scalar, declarator, { ",", declarator } ;
+declarator    = identifier, [ "=", expr
+              | "[", integer, "]", [ "=", "{", [ initList ], "}" ]
+              | "[", "]", "=", "{", initList, "}" ] ;
+initList      = expr, { ",", expr }, [ "," ] ;
+action        = access, ( assignment, expr | update ) | update, access | call ;
+assignment    = "=" | "+=" | "-=" | "*=" | "/=" | "%=" ;
+update        = "++" | "--" ;
+access        = identifier, [ "[", expr, "]" ] ;
+call          = identifier, "(", [ expr, { ",", expr } ], ")" ;
+expr          = conjunction, { "||", conjunction } ;
+conjunction   = equality, { "&&", equality } ;
+equality      = relation, { ( "==" | "!=" ), relation } ;
+relation      = sum, { ( "<" | ">" | "<=" | ">=" ), sum } ;
+sum           = term, { ( "+" | "-" ), term } ;
+term          = unary, { ( "*" | "/" | "%" ), unary } ;
+unary         = ( "+" | "-" | "!" ), unary | update, access | access, [ update ]
+              | "(", expr, ")" | call | integer | "true" | "false" ;
+identifier    = letter, { letter | digit } ;
+integer       = digit, { digit } ;
+letter        = "_" | ? ASCII letter ? ;
+digit         = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;

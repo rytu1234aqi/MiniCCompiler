@@ -1,0 +1,24 @@
+MiniC 图形时钟   /   Windows x64
+
+双击 minic-gui.exe。启动时它会读取同目录的 clock.mc，请保留这两个文件。
+空格键切换本地时间和 UTC，H 切换 12 / 24 小时制，Esc 退出。
+
+可以用编辑器打开 clock.mc。把 RGB(238, 101, 67) 改成 RGB(65, 105, 225)，保存后回到时钟窗口按 R，秒针会变成蓝色。若编译失败，窗口保留上一个成功版本，终端会显示错误位置。
+
+在 VS Code 中安装配套 VSIX 后，打开 clock.mc 并按 Ctrl + Enter 即可运行。图形程序第一行必须保留 // @minic-graphics 供插件识别。普通 .mc 程序使用内置的 WebAssembly 编译器。
+
+编写自己的图形程序时，可以复制 clock.mc 并修改。也可以在命令行执行 .\minic-gui.exe 你的文件.mc。宿主创建 560 × 680 的窗口，每秒最多运行 30 帧。程序在启动时编译一次，之后每帧从 main 的起点重新执行，局部和全局变量均重置。时钟读取和按键状态由宿主提供。
+
+图形程序使用 O0 栈式虚拟机。每帧最多 100000 步、4096 次绘图调用。坐标原点位于左上角，x 向右，y 向下。绘图参数均为整数。
+
+TimePart(part, utc)  取时间和日期。part 为 0 到 6，依次为小时、分钟、秒、毫秒、年、月、日。utc 为 0 表示本地，1 表示 UTC。
+Toggle(key)  返回按键开关状态。初始值为 0，每按一次在 0 和 1 之间切换。空格为 32，H 为 72。R 还用于重载。
+RGB(red, green, blue)  把三个 0 至 255 的通道打包成颜色整数。
+PolarX(radius, angle) 和 PolarY(radius, angle)  计算相对中心的坐标。正上方是 0，顺时针旋转，3600 表示一整圈。
+ClearScreen(color)  设置背景。
+Circle(x, y, radius, color)  绘制实心圆。
+Line(x1, y1, x2, y2, width, color)  绘制线段。
+Number(value, digits, x, y, size, color)  以指定位置为中心绘制数字。digits 指定最少位数，不足补前导零。
+Glyph(ascii, x, y, size, color)  绘制一个可打印 ASCII 字符。
+
+接口仅在图形宿主提供，普通命令行和网页工作台不能直接执行这些调用。宿主静态链接 raylib 5.5，授权文本见 raylib-LICENSE.txt。

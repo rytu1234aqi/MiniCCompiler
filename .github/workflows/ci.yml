@@ -1,0 +1,47 @@
+name: MiniC Studio
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/build.py
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build and verify offline workbench
+        shell: bash
+        run: |
+          git clone --depth 1 https://github.com/emscripten-core/emsdk.git .tools/emsdk
+          .tools/emsdk/emsdk install 4.0.23
+          .tools/emsdk/emsdk activate 4.0.23
+          source .tools/emsdk/emsdk_env.sh
+          python3 scripts/build.py --browser-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MiniC-Showcase
+          if-no-files-found: error
+          path: |
+            outputs/MiniC-Showcase.html
+            outputs/MiniC-验收材料.zip
+            outputs/MiniC-P9-后端实验.zip
+            outputs/自动化测试报告.html
+            outputs/ui-*.png
+            outputs/MiniC-QC.json

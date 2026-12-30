@@ -1,0 +1,964 @@
+/* Final shared treatment for the workbench and the projector. */
+:root {
+  --ink: #182d43;
+  --text: #3d536a;
+  --muted: #5c7188;
+  --border: #dce5ed;
+  --hairline: #e9eff4;
+  --dots: #d7e3ee;
+  --blue: #2865b1;
+  --mint: #017469;
+  --green: #007966;
+  --purple: #734bb4;
+  --soft: #e3f5f1;
+  --selection: #e5f0ff;
+  --selection-ink: #184e94;
+  --surface-shadow: 0 1px 2px #18375b06, 0 3px 9px #18375b05;
+  --radius: 11px;
+  --control-radius: 7px;
+}
+main {
+  background: #f1f5f8;
+}
+main > header {
+  border-color: var(--border);
+  box-shadow: 0 1px 4px #23395305;
+}
+main :is(.workspace > .source, .workspace .right, .console, .liveDock) {
+  border-color: var(--border);
+  box-shadow: var(--surface-shadow);
+  border-radius: var(--radius);
+}
+main .workspace :is(.tabbar, .tools, .file, .rvBar),
+main .consoleHead {
+  border-bottom-color: var(--hairline);
+}
+:where(main, dialog)
+  :is(
+    .file,
+    .tools,
+    .tabbar,
+    .consoleHead,
+    .guide,
+    .ssaBar,
+    .passBar,
+    .rvBar,
+    .beToolbar,
+    .qaTop
+  )
+  button {
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--control-radius);
+}
+:is(
+    header,
+    .tabbar,
+    .file,
+    .consoleHead,
+    .tools,
+    .rvFlex,
+    .guide,
+    .qa,
+    .beDialog
+  )
+  button
+  > svg {
+  flex-shrink: 0;
+  stroke-width: 1.85;
+}
+main :is(.file, .tools, .graphBar, .consoleHead, .ssaBar, .rvBar, .guide) > b {
+  font-weight: 620;
+  letter-spacing: 0.01em;
+}
+:is(
+  .scroll,
+  .qaScroll,
+  .beBody,
+  .rvPanel,
+  .listing,
+  .values,
+  .consoleHead,
+  footer,
+  .ssaScroll
+) {
+  font-variant-numeric: tabular-nums;
+}
+main :is(.scroll, .ssaScroll, .beBody) table {
+  border-spacing: 0;
+}
+main .scroll table th {
+  font-weight: 600;
+  color: var(--text);
+  background: #f6f9fc;
+}
+main .scroll table td {
+  border-color: var(--hairline);
+  overflow-wrap: anywhere;
+}
+.pane[data-panel="Token"] tr > :is(:first-child, :last-child),
+.pane[data-panel="目标代码"] tr > :is(:first-child, :nth-child(3), :last-child),
+.pane[data-panel="符号表"] tr > :is(:first-child, :last-child) {
+  text-align: right;
+  white-space: nowrap;
+}
+main .scroll tr.lit td:first-child {
+  box-shadow: inset 3px 0 var(--blue);
+}
+main
+  :is(.split, .analysis, .matrix, .listing, .vm, .ssaCode, .rvPanel)
+  .lit:not(.removed),
+main tr.lit {
+  color: var(--selection-ink);
+  background: var(--selection);
+}
+.tabbar .viewTabs nav {
+  isolation: isolate;
+}
+.tabbar .viewTabs nav:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: min(34px, 100%);
+  pointer-events: none;
+  background: #def3ee;
+  border-radius: 8px;
+  z-index: -1;
+  width: var(--tab-width, 0);
+  transform: translate(var(--tab-x, 0), -50%);
+}
+.tabbar .viewTabs nav button.selected {
+  background: transparent;
+  color: #00695f;
+}
+.tabbar .viewTabs nav button:not(.selected) {
+  font-weight: 500;
+}
+.tabbar .viewSheet,
+.menuRoot .fly,
+.passMenu section {
+  border-radius: 12px;
+}
+:where(dialog, .qa, .beDialog) {
+  border-color: var(--border);
+  box-shadow: var(--panel-shadow);
+}
+main :is(.consoleHead, .tools, .file) .spacer {
+  min-width: 0;
+}
+main .consoleHead :is(.ok, .bad) {
+  font-weight: 600;
+}
+main .consoleHead .bad {
+  color: #97384a;
+}
+main .consoleHead > small {
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+main .outSummary .values > div {
+  background: #f6f9fb;
+  border-color: #e7eef4;
+  border-radius: 8px;
+}
+main .values strong {
+  color: #007269;
+}
+.values > div > span[title],
+.fileName,
+.signatures button,
+.ssaExplain button,
+.rvFlex b {
+  max-width: min(42vw, 38ch);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.signatures button,
+.ssaExplain button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+main
+  :is(
+    .empty,
+    .issues,
+    .inspectRow,
+    .outSummary,
+    .scroll,
+    .ssaScroll,
+    .qaScroll,
+    .beBody,
+    .rvScroll,
+    .p5Scroll,
+    .flowTrace,
+    .listing,
+    .viewSheet,
+    .fly,
+    .machineLine
+  ) {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b6c7d5 transparent;
+}
+main .grip {
+  touch-action: none;
+}
+[data-resizing],
+[data-resizing] * {
+  user-select: none !important;
+  cursor: col-resize !important;
+}
+[data-resizing="row"],
+[data-resizing="row"] * {
+  cursor: row-resize !important;
+}
+:is(.grip:active, .grip:focus-visible, .grip:hover):before {
+  background: var(--mint);
+}
+main footer {
+  color: #586f84;
+}
+main .diagramStage[aria-busy="true"] {
+  opacity: 0.82;
+}
+main .diagramStage[aria-busy="true"]:after {
+  bottom: auto;
+  left: auto;
+  right: 14px;
+  top: 56px;
+  pointer-events: none;
+}
+.empty:has(.issueContext) {
+  overflow: auto;
+  align-items: safe center;
+  padding: 14px;
+}
+main .empty .issueContext {
+  width: min(100%, 475px);
+  margin: auto;
+  border: 1px solid #ebdce0;
+  border-left: 4px solid #cb4556;
+  box-shadow: var(--surface-shadow);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  padding: clamp(12px, 2vw, 24px);
+  overflow-wrap: anywhere;
+}
+main .issuePlace {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+main .issuePlace strong {
+  font: 650 15px var(--mono);
+  color: #ae273d;
+  background: #fff0f1;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+main .empty .issueContext p {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 12px 0 8px;
+}
+main .issueContext small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+main .issues .error button:first-child {
+  color: var(--text);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+main .issues .error button strong {
+  color: #b72b42;
+  font-family: var(--mono);
+}
+main .issues .error button:hover {
+  background: #fff4f4;
+}
+main .issues .remedy {
+  flex-shrink: 0;
+}
+@media (min-width: 1191px) and (min-height: 680px) {
+  main .tools.graphBar b,
+  main .file .fileName {
+    font-size: 15px;
+  }
+  main .consoleHead .dockTabs button {
+    font-size: 14px;
+  }
+  main .consoleHead .dockTabs {
+    gap: clamp(6px, 1.1vw, 20px);
+  }
+  main .console .values {
+    font-size: 15px;
+  }
+  .showcase .console .values strong {
+    font-size: 18px;
+  }
+  .showcase .console .values {
+    font-size: 16px;
+  }
+  .showcase .consoleHead > small {
+    font-size: 14px;
+  }
+}
+@media (max-width: 720px) {
+  main :is(.workspace > .source, .workspace .right, .console, .liveDock) {
+    border-radius: 0;
+  }
+  main .empty .issueContext p {
+    font-size: 15px;
+  }
+  main .consoleHead .dockTabs button {
+    font-size: 12px;
+  }
+  .file .fileName {
+    max-width: 30vw;
+  }
+  main .console .issues > div {
+    flex-wrap: wrap;
+  }
+}
+
+/* The same space serves the legend and playback. No resize observer work
+   or camera motion when playback opens, even when values change width. */
+.cfgTray {
+  display: flex;
+  align-items: center;
+  flex: 0 0 68px;
+  gap: 14px;
+  position: relative;
+  height: 68px;
+  min-width: 0;
+  padding: 0 14px;
+  border-top: 1px solid var(--hairline);
+  background: #fff;
+  cursor: default;
+  container-type: inline-size;
+}
+.cfgTray .zoom,
+main .cfgTray .legend {
+  display: flex;
+  position: static;
+  align-items: center;
+  flex-direction: row;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: white;
+  color: var(--text);
+  box-shadow: none;
+}
+.cfgTray .zoom {
+  font: 13px var(--mono);
+  border: 1px solid var(--border);
+  padding: 1px;
+}
+.cfgTray .zoom span {
+  min-width: 45px;
+  text-align: center;
+}
+main .cfgTray .zoom button {
+  padding: 7px;
+  min-height: 28px;
+}
+main .cfgTray .legend {
+  gap: 18px;
+  margin-left: auto;
+  padding: 0;
+  font-size: 13px;
+  border: none;
+  color: var(--muted);
+}
+.cfgTray .legend span:before {
+  width: 19px;
+}
+.cfgTray .legend span:nth-child(3):before {
+  border-color: var(--purple);
+}
+main .cfgTray .heat {
+  min-width: 0;
+  flex: 1;
+  max-height: 100%;
+  padding: 0;
+  background: none;
+  overflow: auto;
+  scrollbar-width: thin;
+  border: 0;
+}
+main .cfgTray .detail {
+  gap: 5px;
+  min-height: 30px;
+  overflow-y: hidden;
+}
+main .cfgTray .detail :is(button, .select, small) {
+  flex-shrink: 0;
+  padding: 5px 6px;
+}
+main .cfgTray .machineLine {
+  padding: 2px 0 0;
+  gap: 6px;
+  align-items: center;
+}
+main .cfgTray .machineLine button {
+  padding: 4px 6px;
+  flex: none;
+  font: 13px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+main .cfgTray .machineLine button:first-child {
+  margin: 0;
+}
+.cfgTray .machineLine .traceLimit {
+  color: var(--umber);
+}
+main .cfgTray .machineLine .lit {
+  background: #d6f6eb;
+  color: #005f53;
+  font-weight: 600;
+}
+main .cfgTray .machineLine button:disabled {
+  opacity: 1;
+  color: #6a7e93;
+}
+main .cfgTray .heat .detail .select {
+  min-width: 33px;
+  max-width: 14ch;
+}
+main .cfgTray .heat small {
+  font-variant-numeric: tabular-nums;
+}
+main .cfgTray .detail small {
+  min-width: 8ch;
+  text-align: right;
+}
+@container (max-width:580px) {
+  .cfgTray.replaying .zoom {
+    position: absolute;
+    top: auto;
+    bottom: calc(100% + 6px);
+    left: 6px;
+    right: auto;
+    background: #fffffff2;
+  }
+  main .cfgTray .detail {
+    gap: 2px;
+  }
+  main .cfgTray .detail :is(button, .select, small) {
+    padding: 4px;
+    font-size: 12px;
+  }
+  main .cfgTray .heat .detail .select {
+    max-width: 9ch;
+  }
+  main .cfgTray .legend {
+    gap: 8px;
+    font-size: 12px;
+  }
+  main .cfgTray .zoom button {
+    padding: 5px;
+  }
+  .cfgTray .zoom span {
+    min-width: 37px;
+  }
+  .cfgTray .legend span:before {
+    width: 12px;
+    margin-right: 3px;
+  }
+}
+@container (max-width:345px) {
+  main .cfgTray .legend {
+    gap: 5px;
+    font-size: 11px;
+  }
+  main .cfgTray .legend span:before {
+    width: 7px;
+  }
+  main .cfgTray .legend span:last-child {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .cfgTray {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+}
+@media (max-height: 650px) and (min-width: 721px) {
+  .cfgTray {
+    flex-basis: 58px;
+    height: 58px;
+  }
+  main .cfgTray .machineLine button {
+    padding-block: 2px;
+  }
+}
+.cfgSheet .nodeHead {
+  font-size: 15px;
+}
+.cfgSheet .node .instruction {
+  font: 16px var(--mono);
+  padding-inline: 12px;
+}
+.compactLoop .node .nodeHead {
+  height: 31px;
+}
+.compactLoop .node .instruction {
+  height: 22px;
+}
+.compactLoop .node .nodeHead + .instruction {
+  margin-top: 4px;
+}
+.canvas .nodeHead em {
+  flex-shrink: 0;
+}
+.canvas .codeLine {
+  display: block;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cfgSheet .instruction.lit:not(.executing) {
+  background: var(--selection);
+  color: var(--selection-ink);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.canvas .node[data-distance="current"]:not(.currentBlock) {
+  border-color: var(--blue);
+  box-shadow:
+    0 0 0 3px #2b70bd1a,
+    var(--surface-shadow);
+}
+.canvas .node[data-distance="far"]:not(:hover, :focus-within) {
+  opacity: 0.84;
+}
+.drawing .secondaryEdge {
+  opacity: 0.62;
+}
+.drawing g text {
+  pointer-events: none;
+}
+.drawing svg g > text {
+  paint-order: stroke;
+  stroke: var(--canvas);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.astSheet .node:has(.lit) .nodeHead {
+  background: var(--blue) !important;
+}
+main .cfgSheet .node.currentBlock {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 3px #0482731a;
+}
+.canvas .node:not(.currentBlock) .instruction:not(.lit, .executing):hover {
+  background: #eaf2ff;
+}
+:is(.beNetwork, .ssaDiagram, .diagram5) svg g[role="button"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+:is(.beNetwork, .ssaDiagram, .diagram5) svg g[role="button"] {
+  cursor: pointer;
+}
+@media (min-width: 1000px) {
+  .showcase .guide {
+    font-size: 15px;
+  }
+  .showcase .guide button {
+    min-width: 92px;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .showcase .right .flowTrace article code {
+    font-size: clamp(18px, 1.32vw, 21px);
+  }
+  .showcase .right .flowTrace article h3 span {
+    font-size: 16px;
+  }
+  .showcase .right .flowTrace article h3 small,
+  .showcase .right .flowTrace article > button small,
+  .showcase .right .flowTrace article em {
+    font-size: 14px;
+    color: #465f78;
+  }
+  .showcase .right .flowTrace article > button {
+    min-width: 0;
+  }
+  .showcase .flowTrace article:nth-of-type(3) button:first-of-type {
+    background: #e9f8f3;
+    color: #00675b;
+    border-radius: 7px;
+  }
+  .showcase .right .flowTrace article:nth-of-type(3) code {
+    font-weight: 650;
+  }
+  .showcase .cfgSheet .instruction,
+  .showcase .cfgSheet .nodeHead {
+    font-size: 17px;
+  }
+  .showcase .workspace :is(.tools, .graphBar, .roundBar) button {
+    font-size: 14px;
+  }
+  .showcase .right .graphBar b,
+  .showcase .workspace .tools > b {
+    font-size: 16px;
+  }
+  .showcase .chapters button {
+    font-size: 14px;
+  }
+  .showcase .right .cfgTray .legend {
+    font-size: 14px;
+  }
+  .showcase
+    .workspace
+    :is(.split, .listing, .sets, .ssaCode, .rounds, .analysis)
+    code {
+    font-size: 15px;
+  }
+  .showcase .right .machineLine button {
+    font-size: 14px;
+  }
+  .showcase .workspace .listing .lit {
+    box-shadow: inset 3px 0 var(--blue);
+  }
+  .showcase .workspace .changed {
+    font-weight: 600;
+  }
+}
+@media (min-width: 1000px) and (max-height: 760px) {
+  .showcase .right .flowTrace {
+    padding-block: 6px;
+  }
+  .showcase .right .flowTrace article {
+    padding-block: 8px;
+  }
+  .showcase .right .flowTrace article > button {
+    padding-block: 4px;
+  }
+}
+@media (min-width: 1500px) and (min-height: 860px) {
+  .showcase .right .flowTrace article {
+    padding-block: clamp(20px, 2.6vh, 36px);
+  }
+  .showcase header .chapters button,
+  .showcase .guide > span {
+    font-size: 16px;
+  }
+  .showcase .console .values,
+  .showcase .workspace .tools button {
+    font-size: 17px;
+  }
+  .showcase
+    .workspace
+    :is(.split, .listing, .sets, .ssaCode, .rounds, .analysis)
+    code {
+    font-size: 17px;
+  }
+}
+
+/* All motion is interruptible. Never tween a pointer-driven camera,
+   slider, virtual row or the geometry under the divider. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes menuEnter {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes dialogEnter {
+    from {
+      opacity: 0.3;
+      scale: 0.985;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes valueEnter {
+    from {
+      background-color: #b9edde;
+    }
+  }
+  @keyframes stepEnter {
+    from {
+      opacity: 0.6;
+      translate: 0 3px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes finishBusy {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.78;
+    }
+  }
+  .tabbar .viewTabs nav:before {
+    transition:
+      transform 0.15s var(--ease),
+      width 0.15s var(--ease);
+  }
+  :is(
+      header,
+      .file,
+      .tools,
+      .tabbar,
+      .guide,
+      .detail,
+      .rvControls,
+      .consoleHead,
+      .qaTop,
+      .beToolbar
+    )
+    button:not(.handle) {
+    transition:
+      background-color 0.1s ease,
+      color 0.1s ease,
+      box-shadow 0.1s ease,
+      translate 0.07s ease;
+  }
+  :is(
+      header,
+      .file,
+      .tools,
+      .tabbar,
+      .guide,
+      .detail,
+      .consoleHead,
+      .qaTop,
+      .beToolbar
+    )
+    button:not(:disabled, .handle):active {
+    translate: 0 1px;
+  }
+  main :is(.menuRoot .fly, .passMenu section, .tabbar .viewSheet) {
+    animation: menuEnter 0.14s var(--ease);
+  }
+  dialog[open] {
+    animation: dialogEnter 0.18s var(--ease);
+  }
+  .showcase .workspace > .right,
+  .showcase .ssaShow,
+  .showcase .guide > span,
+  .workspace .pane > .scroll,
+  .console.expanded,
+  .empty .issueContext {
+    animation: stepEnter 0.16s var(--ease);
+  }
+  main .console .outSummary .values > div {
+    animation: valueEnter 0.16s ease-out;
+  }
+  .cfgTray .machineLine .lit,
+  .rvRegGrid .rvChanged,
+  .inspectRow .lit {
+    animation: valueEnter 0.3s ease-out;
+  }
+  main .diagramStage[aria-busy="true"] {
+    animation: finishBusy 0.12s 0.17s backwards;
+  }
+  main .diagramStage[aria-busy="true"]:after,
+  .console > p[role="status"] {
+    animation: stepEnter 0.12s 0.18s both;
+  }
+  main .cfgSheet .node,
+  .canvas .drawing .secondaryEdge {
+    transition:
+      border-color 0.12s,
+      box-shadow 0.12s,
+      opacity 0.12s;
+  }
+  :is(main[data-fast], html[data-fast-playback] main)
+    :is(
+      .drawing *,
+      .machineLine button,
+      .rvRegGrid div,
+      .listing .lit,
+      .currentSource,
+      .inspectRow .lit,
+      .rvLine
+    ) {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-resizing] * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main *,
+  main *:before,
+  main *:after,
+  dialog * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Leave the second line the full width for PC, TAC and live values. */
+main .cfgTray.replaying {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 34px 29px;
+  gap: 0 12px;
+  align-content: center;
+}
+main .cfgTray.replaying .heat {
+  display: contents;
+}
+main .cfgTray.replaying .detail {
+  grid-area: 1 / 2;
+  min-width: 0;
+}
+main .cfgTray.replaying .machineLine {
+  grid-area: 2 / 1 / 3 / -1;
+  min-width: 0;
+  padding: 0;
+}
+main .cfgTray.replaying .zoom {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+main .cfgTray.replaying .zoom button {
+  padding: 4px 6px;
+  min-height: 24px;
+}
+@container (max-width:580px) {
+  main .cfgTray.replaying .detail {
+    grid-column: 1/-1;
+  }
+  main .cfgTray.replaying .zoom {
+    bottom: calc(100% + 3px);
+    opacity: 0.95;
+  }
+}
+@media (max-height: 650px) and (min-width: 721px) {
+  main .cfgTray.replaying {
+    grid-template-rows: 29px 26px;
+  }
+}
+main .slimLoop .node .instruction {
+  padding-inline: 8px;
+  font-size: 15px;
+}
+main .slimLoop .node .nodeHead {
+  font-size: 14px;
+  gap: 6px;
+  padding-inline: 8px;
+}
+main .slimLoop .nodeHead em,
+main .slimLoop .nodeHead strong {
+  font-size: 12px;
+}
+main .cfgSheet:has(.currentBlock) .node {
+  opacity: 1;
+}
+.showcase .flowTrace article > button {
+  overflow-wrap: anywhere;
+}
+.canvas5 .link5.adjacent5 {
+  stroke: #3971ba;
+  stroke-width: 2;
+}
+.canvas5 path[data-secondary="true"],
+.ssaDiagram path[data-secondary="true"] {
+  opacity: 0.58;
+}
+.ssaDiagram g[data-related="false"]:not(:focus-visible, :hover) {
+  opacity: 0.84;
+}
+main .ssaDiagram path[data-focus="true"] {
+  stroke-width: 2.35;
+}
+main .beNetwork line.beEdge {
+  stroke-width: 2.1;
+}
+main .beNetwork line:not(.beEdge) {
+  opacity: 0.25;
+}
+main .beNetwork g[data-neighbor="true"]:not([data-removed="true"]) .beDot {
+  stroke-width: 2.7;
+}
+main .cfgSheet .node[data-distance="far"]:not(:hover, :focus-within) {
+  opacity: 0.91;
+}
+main
+  .cfgSheet:has(.currentBlock)
+  .node[data-distance="far"]:not(:hover, :focus-within) {
+  opacity: 1;
+}
+main .cfgSheet:has(.currentBlock) .nodeHead strong {
+  color: var(--ink);
+}
+main .inspectRow code.lit {
+  background: var(--soft);
+  color: var(--mint);
+}
+@media (min-width: 1000px) {
+  .showcase .workspace .ssaDetail,
+  .showcase .workspace .ssaExplain {
+    font-size: 14px;
+  }
+  .showcase .workspace .ssaDiagram svg text {
+    font-size: 13px;
+  }
+  .showcase .workspace .rvVerdict,
+  .showcase .workspace .rvTAC {
+    font-size: 14px;
+  }
+  .showcase .workspace .rvRegGrid code {
+    font-size: 13px;
+  }
+  .showcase .workspace .rvCurrent {
+    box-shadow: inset 3px 0 var(--blue);
+  }
+  .showcase .canvas .node .nodeHead em {
+    font-size: 14px;
+  }
+  .showcase .workspace .drawing svg text {
+    font-weight: 650;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main .ssaDiagram path,
+  main .canvas5 path,
+  main .ssaDiagram g {
+    transition:
+      opacity 110ms ease,
+      stroke 110ms ease;
+  }
+  .cfgTray.replaying .detail,
+  .cfgTray.replaying .machineLine,
+  .cfgTray .legend {
+    animation: stepEnter 0.13s var(--ease);
+  }
+  .workspace:not([data-resizing]) .pane.zoomed {
+    animation: stepEnter 0.18s var(--ease);
+  }
+  main .console .values strong {
+    transition: color 0.14s;
+  }
+}
